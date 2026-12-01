@@ -202,7 +202,7 @@ CRUD operations: create, list, get, delete, bulk delete.
 
 ### 10. DNS Proxy
 
-**Files:** `src/dns/routes.ts`, `src/dns/operations.ts`, `src/dns/analytics.ts`, `src/routes/admin-dns-analytics.ts`
+**Files:** `src/cf/dns/routes.ts`, `src/cf/dns/operations.ts`, `src/cf/dns/analytics.ts`, `src/routes/admin-dns-analytics.ts`
 
 Proxies Cloudflare DNS Records API operations (`/v1/zones/:zoneId/dns_records/*`). Uses the same API keys and upstream tokens as purge. Eight IAM actions (`dns:create`, `dns:read`, `dns:update`, `dns:delete`, `dns:batch`, `dns:export`, `dns:import`, `dns:*`) with seven condition fields (`dns.name`, `dns.type`, `dns:content`, `dns.proxied`, `dns.ttl`, `dns.comment`, `dns.tags`). DELETE operations perform a pre-flight GET to resolve record metadata for policy evaluation. Batch operations decompose into individual authorization contexts per sub-operation. DNS events are logged to D1 (`dns_events` table) and share the same retention cron as purge and S3.
 

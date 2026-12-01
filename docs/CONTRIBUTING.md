@@ -452,7 +452,7 @@ Add any new shared interfaces or types to `src/types.ts`.
 
 ### 6. Write tests
 
-Create `test/my-feature.test.ts`. Use `SELF.fetch()` for integration tests:
+Create `test/<feature>.test.ts`. Use `SELF.fetch()` for integration tests:
 
 ```typescript
 import { env, SELF } from 'cloudflare:test';
@@ -499,7 +499,7 @@ The CLI uses [citty](https://github.com/unjs/citty) for command parsing. Each co
 
 ### 1. Create the command file
 
-Add a new file in `cli/commands/` (e.g., `cli/commands/my-feature.ts`):
+Add a new file in `cli/commands/` (e.g., `cli/commands/<feature>.ts`):
 
 ```typescript
 import { defineCommand } from 'citty';
