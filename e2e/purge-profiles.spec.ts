@@ -29,11 +29,13 @@ async function getStoredProfiles(page: import('@playwright/test').Page) {
  *  server-rendered and visible before the island hydrates, so waiting on
  *  visibility alone races React wiring up its event handlers. Astro removes the
  *  `ssr` attribute from <astro-island> once the component has mounted — that is
- *  the canonical hydration-complete signal, so gate on it here. */
+ *  the canonical hydration-complete signal, so gate on it here. The layout
+ *  also hydrates a ThemeToggle island ahead of the page, so wait on the page's
+ *  own island, not the first one. */
 async function waitForPurgePage(page: import('@playwright/test').Page) {
 	await page.goto(PURGE_URL);
 	await expect(page.locator('select')).toBeVisible({ timeout: 10000 });
-	await page.locator('astro-island:not([ssr])').first().waitFor({ state: 'attached', timeout: 10000 });
+	await page.locator('astro-island[component-export="PurgePage"]:not([ssr])').waitFor({ state: 'attached', timeout: 10000 });
 }
 
 /** Type a zone ID into the pill input and commit it with Enter. */

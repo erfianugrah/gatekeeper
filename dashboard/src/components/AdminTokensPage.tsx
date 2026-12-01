@@ -251,11 +251,11 @@ export function AdminTokensPage() {
 					</CardTitle>
 				</CardHeader>
 				<CardContent className="p-0">
-					{error && <p className="px-4 py-3 text-xs text-accent-red">{error}</p>}
+					{error && <p className="px-4 py-3 text-base text-accent-red">{error}</p>}
 					{loading ? (
-						<p className="px-4 py-6 text-center text-xs text-muted-foreground">Loading...</p>
+						<p className={cn(T.mutedSm, 'px-4 py-6 text-center')}>Loading...</p>
 					) : tokens.length === 0 ? (
-						<p className="px-4 py-6 text-center text-xs text-muted-foreground">
+						<p className={cn(T.mutedSm, 'mx-auto max-w-prose px-4 py-6 text-center')}>
 							No admin tokens yet. Create one to authenticate the CLI or automation without the shared key.
 						</p>
 					) : (

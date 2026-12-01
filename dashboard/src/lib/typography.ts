@@ -5,7 +5,7 @@
 export const T = {
 	// ── Page-level ────────────────────────────────────────────────────
 	pageTitle: 'text-lg font-semibold',
-	pageDescription: 'text-sm text-muted-foreground',
+	pageDescription: 'max-w-prose text-base text-foreground',
 
 	// ── Cards ─────────────────────────────────────────────────────────
 	cardTitle: 'text-sm',
@@ -30,8 +30,8 @@ export const T = {
 	tableRowName: 'text-xs font-medium',
 
 	// ── Muted helpers ─────────────────────────────────────────────────
-	muted: 'text-xs text-muted-foreground',
-	mutedSm: 'text-sm text-muted-foreground',
+	muted: 'text-base text-foreground',
+	mutedSm: 'text-base text-foreground',
 
 	// ── Chart font sizes (px) ────────────────────────────────────────
 	chartAxisTick: 10,

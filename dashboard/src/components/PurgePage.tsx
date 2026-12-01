@@ -226,9 +226,7 @@ function UrlEntryEditor({ entries, onChange }: { entries: UrlEntry[]; onChange: 
 								</div>
 								{isExpanded && (
 									<div className="border-t border-border/50 px-3 py-2 space-y-1.5">
-										<p className="text-[10px] text-muted-foreground">
-											Custom cache key headers (e.g. CF-Device-Type for device-specific cache variants)
-										</p>
+										<p className={T.muted}>Custom cache key headers (e.g. CF-Device-Type for device-specific cache variants)</p>
 										{entry.headers &&
 											Object.entries(entry.headers).map(([key, value]) => (
 												<div key={key || '__new'} className="flex items-center gap-1.5">
@@ -520,16 +518,16 @@ export function PurgePage() {
 			{/* ── Profile Selector ──────────────────────────────────── */}
 			<Card>
 				<CardContent className="py-4">
-					<div className="flex items-center gap-3">
+					<div className="flex flex-wrap items-center gap-3">
 						<Label className={cn(T.formLabel, 'shrink-0')}>Profile</Label>
-						<div className="relative flex-1">
+						<div className="relative min-w-[10rem] flex-1">
 							<button
 								type="button"
 								onClick={(e) => {
 									e.stopPropagation();
 									setProfileDropdownOpen(!profileDropdownOpen);
 								}}
-								className="flex h-9 w-full items-center justify-between rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+								className="flex h-9 w-full items-center justify-between rounded-md border border-input bg-transparent pl-3 pr-2.5 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
 							>
 								<span className={activeProfile ? 'text-foreground' : 'text-muted-foreground'}>
 									{activeProfile ? activeProfile.name : 'Select a profile...'}
