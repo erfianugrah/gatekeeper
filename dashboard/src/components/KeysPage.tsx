@@ -100,9 +100,9 @@ function buildDefaultResources(token: UpstreamToken): string[] {
 
 /** Badge color for a token scope type. */
 function scopeBadgeClass(scope?: UpstreamTokenScopeType): string {
-	if (scope === 'zone') return 'bg-lv-blue/20 text-lv-blue border-lv-blue/30';
-	if (scope === 'account') return 'bg-lv-peach/20 text-lv-peach border-lv-peach/30';
-	return 'bg-lv-green/20 text-lv-green border-lv-green/30'; // supabase / supabase_metrics
+	if (scope === 'zone') return 'bg-muted text-accent border-accent';
+	if (scope === 'account') return 'bg-transparent text-state-warn border-state-warn';
+	return 'bg-transparent text-state-ok border-state-ok'; // supabase / supabase_metrics
 }
 
 /** Human description of the actions a scope unlocks. */
@@ -252,7 +252,7 @@ function CreateKeyDialog({ onCreated }: CreateKeyDialogProps) {
 						) : tokens.length === 0 ? (
 							<p className="text-sm text-muted-foreground">
 								No upstream tokens found. Create one in the{' '}
-								<a href="/dashboard/upstream-tokens" className="text-lv-blue hover:underline">
+								<a href="/dashboard/upstream-tokens" className="text-accent hover:underline">
 									Upstream Tokens
 								</a>{' '}
 								page first.
@@ -313,7 +313,7 @@ function CreateKeyDialog({ onCreated }: CreateKeyDialogProps) {
 										<Badge className={cn('text-[9px] px-1 py-0 mr-1.5', scopeBadgeClass(scopeType))}>{scopeType}</Badge>
 										{scopeActionsLabel(scopeType)}
 										{' — '}
-										<code className="text-lv-cyan">{selectedToken.token_preview}</code>
+										<code className="text-accent">{selectedToken.token_preview}</code>
 									</p>
 								)}
 							</>
@@ -351,7 +351,7 @@ function CreateKeyDialog({ onCreated }: CreateKeyDialogProps) {
 						</div>
 					)}
 
-					{error && <p className="text-sm text-lv-red">{error}</p>}
+					{error && <p className="text-sm text-accent-red">{error}</p>}
 				</div>
 
 				<DialogFooter>
@@ -380,10 +380,10 @@ function SecretBanner({ secret, onDismiss }: { secret: string; onDismiss: () => 
 	};
 
 	return (
-		<div className="rounded-lg border border-lv-green/30 bg-lv-green/10 px-4 py-3 space-y-2">
-			<p className="text-sm font-medium text-lv-green">Key created! Copy the secret now — it will not be shown again.</p>
+		<div className="rounded-lg border border-state-ok bg-transparent px-4 py-3 space-y-2">
+			<p className="text-sm font-medium text-state-ok">Key created! Copy the secret now — it will not be shown again.</p>
 			<div className="flex items-center gap-2">
-				<code className="flex-1 break-all rounded bg-lovelace-800 px-3 py-1.5 font-data text-xs text-foreground">{secret}</code>
+				<code className="flex-1 break-all rounded bg-muted px-3 py-1.5 font-data text-xs text-foreground">{secret}</code>
 				<Button size="sm" variant="outline" onClick={handleCopy}>
 					{copied ? 'Copied!' : 'Copy'}
 				</Button>
@@ -461,38 +461,38 @@ function KeyDetailRow({ apiKey, colSpan }: { apiKey: ApiKey; colSpan: number }) 
 					{/* ── Key metadata ──────────────────────────────── */}
 					<div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
 						<DetailField label="id">
-							<span className="text-lv-cyan">{apiKey.id}</span>
+							<span className="text-accent">{apiKey.id}</span>
 						</DetailField>
 						<DetailField label="name">
 							<span className="text-foreground">{apiKey.name}</span>
 						</DetailField>
 						<DetailField label="zone_id">
 							{apiKey.zone_id ? (
-								<span className="text-lv-cyan">{apiKey.zone_id}</span>
+								<span className="text-accent">{apiKey.zone_id}</span>
 							) : (
 								<span className="italic text-muted-foreground/40">any</span>
 							)}
 						</DetailField>
 						<DetailField label="status">
 							{apiKey.revoked ? (
-								<span className="text-lv-red font-semibold">Revoked</span>
+								<span className="text-accent-red font-semibold">Revoked</span>
 							) : (
-								<span className="text-lv-green font-semibold">Active</span>
+								<span className="text-state-ok font-semibold">Active</span>
 							)}
 						</DetailField>
 						<DetailField label="created_at">
-							<span className="text-lv-blue">{formatTimestamp(apiKey.created_at)}</span>
+							<span className="text-accent">{formatTimestamp(apiKey.created_at)}</span>
 						</DetailField>
 						<DetailField label="expires_at">
 							{apiKey.expires_at ? (
-								<span className="text-lv-blue">{formatTimestamp(apiKey.expires_at)}</span>
+								<span className="text-accent">{formatTimestamp(apiKey.expires_at)}</span>
 							) : (
 								<span className="italic text-muted-foreground/40">never</span>
 							)}
 						</DetailField>
 						<DetailField label="created_by">
 							{apiKey.created_by ? (
-								<span className="text-lv-cyan">{apiKey.created_by}</span>
+								<span className="text-accent">{apiKey.created_by}</span>
 							) : (
 								<span className="italic text-muted-foreground/40">null</span>
 							)}
@@ -505,7 +505,7 @@ function KeyDetailRow({ apiKey, colSpan }: { apiKey: ApiKey; colSpan: number }) 
 						<div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
 							<DetailField label="single_rate">
 								{apiKey.single_rate != null ? (
-									<span className="text-lv-purple">
+									<span className="text-accent">
 										{apiKey.single_rate} <span className="text-muted-foreground">req/s</span>
 									</span>
 								) : (
@@ -514,14 +514,14 @@ function KeyDetailRow({ apiKey, colSpan }: { apiKey: ApiKey; colSpan: number }) 
 							</DetailField>
 							<DetailField label="single_bucket">
 								{apiKey.single_bucket != null ? (
-									<span className="text-lv-purple">{apiKey.single_bucket}</span>
+									<span className="text-accent">{apiKey.single_bucket}</span>
 								) : (
 									<span className="italic text-muted-foreground/40">default</span>
 								)}
 							</DetailField>
 							<DetailField label="bulk_rate">
 								{apiKey.bulk_rate != null ? (
-									<span className="text-lv-purple">
+									<span className="text-accent">
 										{apiKey.bulk_rate} <span className="text-muted-foreground">req/s</span>
 									</span>
 								) : (
@@ -530,7 +530,7 @@ function KeyDetailRow({ apiKey, colSpan }: { apiKey: ApiKey; colSpan: number }) 
 							</DetailField>
 							<DetailField label="bulk_bucket">
 								{apiKey.bulk_bucket != null ? (
-									<span className="text-lv-purple">{apiKey.bulk_bucket}</span>
+									<span className="text-accent">{apiKey.bulk_bucket}</span>
 								) : (
 									<span className="italic text-muted-foreground/40">default</span>
 								)}
@@ -555,8 +555,8 @@ function KeyDetailRow({ apiKey, colSpan }: { apiKey: ApiKey; colSpan: number }) 
 												className={cn(
 													'text-[10px] px-1.5 py-0',
 													stmt.effect === 'allow'
-														? 'bg-lv-green/20 text-lv-green border-lv-green/30'
-														: 'bg-lv-red/20 text-lv-red border-lv-red/30',
+														? 'bg-transparent text-state-ok border-state-ok'
+														: 'bg-transparent text-accent-red border-accent-red',
 												)}
 											>
 												{stmt.effect.toUpperCase()}
@@ -565,13 +565,13 @@ function KeyDetailRow({ apiKey, colSpan }: { apiKey: ApiKey; colSpan: number }) 
 										</div>
 										<div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
 											<span className="text-[11px] font-data text-muted-foreground/70">actions</span>
-											<span className="text-[11px] font-data text-lv-cyan">{stmt.actions.join(', ')}</span>
+											<span className="text-[11px] font-data text-accent">{stmt.actions.join(', ')}</span>
 											<span className="text-[11px] font-data text-muted-foreground/70">resources</span>
-											<span className="text-[11px] font-data text-lv-purple">{stmt.resources.join(', ')}</span>
+											<span className="text-[11px] font-data text-accent">{stmt.resources.join(', ')}</span>
 											{stmt.conditions && stmt.conditions.length > 0 && (
 												<>
 													<span className="text-[11px] font-data text-muted-foreground/70">conditions</span>
-													<span className="text-[11px] font-data text-lv-peach">{stmt.conditions.map(formatCondition).join(' AND ')}</span>
+													<span className="text-[11px] font-data text-state-warn">{stmt.conditions.map(formatCondition).join(' AND ')}</span>
 												</>
 											)}
 										</div>
@@ -580,7 +580,7 @@ function KeyDetailRow({ apiKey, colSpan }: { apiKey: ApiKey; colSpan: number }) 
 								<button
 									type="button"
 									onClick={() => setShowJson(!showJson)}
-									className="text-[10px] text-lv-blue/60 hover:text-lv-blue hover:underline font-data"
+									className="text-[10px] text-accent hover:text-accent hover:underline font-data"
 								>
 									{showJson ? 'Hide JSON' : 'Show JSON'}
 								</button>
@@ -826,7 +826,7 @@ export function KeysPage() {
 								onClick={() => setStatusFilter(t)}
 								className={cn(
 									'px-3 py-1 text-xs font-data transition-colors',
-									statusFilter === t ? 'bg-lv-purple/20 text-lv-purple' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+									statusFilter === t ? 'bg-muted text-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 									t !== 'all' && 'border-l border-border',
 								)}
 							>
@@ -850,14 +850,14 @@ export function KeysPage() {
 
 			{/* ── Bulk actions bar ────────────────────────────────────── */}
 			{selectedIds.size > 0 && (
-				<div className="flex items-center gap-3 rounded-lg border border-lv-purple/30 bg-lv-purple/10 px-4 py-2">
-					<span className="text-sm font-data text-lv-purple">{selectedIds.size} selected</span>
+				<div className="flex items-center gap-3 rounded-lg border border-accent bg-muted px-4 py-2">
+					<span className="text-sm font-data text-accent">{selectedIds.size} selected</span>
 					<div className="ml-auto flex gap-2">
 						{selectedActiveCount > 0 && (
 							<Button
 								size="sm"
 								variant="outline"
-								className="text-lv-red border-lv-red/30"
+								className="text-accent-red border-accent-red"
 								onClick={handleBulkRevoke}
 								disabled={bulkLoading}
 							>
@@ -869,7 +869,7 @@ export function KeysPage() {
 							<Button
 								size="sm"
 								variant="outline"
-								className="text-lv-red border-lv-red/30"
+								className="text-accent-red border-accent-red"
 								onClick={handleBulkDelete}
 								disabled={bulkLoading}
 							>
@@ -888,7 +888,7 @@ export function KeysPage() {
 			{secret && <SecretBanner secret={secret} onDismiss={() => setSecret(null)} />}
 
 			{/* ── Error ──────────────────────────────────────────────── */}
-			{error && <div className="rounded-lg border border-lv-red/30 bg-lv-red/10 px-4 py-3 text-sm text-lv-red">{error}</div>}
+			{error && <div className="rounded-lg border border-accent-red bg-transparent px-4 py-3 text-sm text-accent-red">{error}</div>}
 
 			{/* ── Loading ────────────────────────────────────────────── */}
 			{loading && <KeysTableSkeleton />}
@@ -985,7 +985,7 @@ export function KeysPage() {
 													key={k.id}
 													className={cn(
 														'cursor-pointer select-none',
-														selectedIds.has(k.id) && 'bg-lv-purple/5',
+														selectedIds.has(k.id) && 'bg-muted',
 														isExpanded && 'bg-muted/30',
 													)}
 													onClick={() => toggleExpanded(k.id)}
@@ -1024,9 +1024,9 @@ export function KeysPage() {
 													</TableCell>
 													<TableCell>
 														{k.revoked ? (
-															<Badge className="bg-lv-red/20 text-lv-red border-lv-red/30">Revoked</Badge>
+															<Badge className="bg-transparent text-accent-red border-accent-red">Revoked</Badge>
 														) : (
-															<Badge className="bg-lv-green/20 text-lv-green border-lv-green/30">Active</Badge>
+															<Badge className="bg-transparent text-state-ok border-state-ok">Active</Badge>
 														)}
 													</TableCell>
 													<TableCell className={T.tableCell}>{formatDate(k.created_at)}</TableCell>
@@ -1039,7 +1039,7 @@ export function KeysPage() {
 															<Button
 																size="xs"
 																variant="ghost"
-																className="text-lv-red hover:text-lv-red-bright hover:bg-lv-red/10"
+																className="text-accent-red hover:text-accent-red hover:bg-muted"
 																onClick={() => handleRevoke(k.id)}
 																disabled={revokingId === k.id}
 															>
@@ -1055,7 +1055,7 @@ export function KeysPage() {
 															<Button
 																size="xs"
 																variant="ghost"
-																className="text-muted-foreground hover:text-lv-red hover:bg-lv-red/10"
+																className="text-muted-foreground hover:text-accent-red hover:bg-muted"
 																onClick={() => handleDelete(k.id)}
 																disabled={deletingId === k.id}
 															>

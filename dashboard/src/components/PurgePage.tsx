@@ -199,7 +199,7 @@ function UrlEntryEditor({ entries, onChange }: { entries: UrlEntry[]; onChange: 
 						const headerCount = entry.headers ? Object.keys(entry.headers).length : 0;
 						const isExpanded = expandedIndex === i;
 						return (
-							<div key={i} className="rounded-md border border-border bg-lovelace-950/50">
+							<div key={i} className="rounded-md border border-border bg-background">
 								<div className="flex items-center gap-1.5 px-2 py-1.5">
 									<button
 										type="button"
@@ -211,14 +211,14 @@ function UrlEntryEditor({ entries, onChange }: { entries: UrlEntry[]; onChange: 
 									</button>
 									<span className="min-w-0 flex-1 truncate font-data text-xs text-foreground">{entry.url}</span>
 									{headerCount > 0 && (
-										<span className="shrink-0 rounded bg-lv-purple/20 px-1.5 py-0.5 text-[10px] font-medium text-lv-purple">
+										<span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-accent">
 											{headerCount} header{headerCount !== 1 ? 's' : ''}
 										</span>
 									)}
 									<button
 										type="button"
 										onClick={() => removeEntry(i)}
-										className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-lv-red"
+										className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-accent-red"
 										aria-label={`Remove ${entry.url}`}
 									>
 										<X className="h-3 w-3" />
@@ -248,7 +248,7 @@ function UrlEntryEditor({ entries, onChange }: { entries: UrlEntry[]; onChange: 
 													<button
 														type="button"
 														onClick={() => removeHeader(i, key)}
-														className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-lv-red"
+														className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-accent-red"
 													>
 														<X className="h-3 w-3" />
 													</button>
@@ -555,7 +555,7 @@ export function PurgePage() {
 														}}
 														className="flex flex-1 flex-col items-start gap-0.5 text-left"
 													>
-														<span className={cn('text-sm', profile.id === activeProfileId && 'font-medium text-lv-purple')}>
+														<span className={cn('text-sm', profile.id === activeProfileId && 'font-medium text-accent')}>
 															{profile.name}
 														</span>
 														<span className="font-data text-[10px] text-muted-foreground">
@@ -569,10 +569,10 @@ export function PurgePage() {
 															setDeleteConfirmId(profile.id);
 															setProfileDropdownOpen(false);
 														}}
-														className="rounded p-1 opacity-0 transition-opacity hover:bg-lv-red/20 group-hover:opacity-100"
+														className="rounded p-1 opacity-0 transition-opacity hover:bg-muted group-hover:opacity-100"
 														title="Delete profile"
 													>
-														<Trash2 className="h-3.5 w-3.5 text-lv-red" />
+														<Trash2 className="h-3.5 w-3.5 text-accent-red" />
 													</button>
 												</div>
 											))}
@@ -677,7 +677,7 @@ export function PurgePage() {
 							className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
 						>
 							{PURGE_OPTIONS.map((opt) => (
-								<option key={opt.value} value={opt.value} className="bg-lovelace-800">
+								<option key={opt.value} value={opt.value} className="bg-muted">
 									{opt.label}
 								</option>
 							))}
@@ -700,8 +700,8 @@ export function PurgePage() {
 					)}
 
 					{purgeType === 'everything' && (
-						<div className="rounded-lg border border-lv-peach/30 bg-lv-peach/10 px-4 py-3">
-							<p className="text-sm text-lv-peach">This will purge all cached content for the zone. Use with caution.</p>
+						<div className="rounded-lg border border-state-warn bg-transparent px-4 py-3">
+							<p className="text-sm text-state-warn">This will purge all cached content for the zone. Use with caution.</p>
 						</div>
 					)}
 
@@ -733,7 +733,7 @@ export function PurgePage() {
 			</Card>
 
 			{/* ── Error ──────────────────────────────────────────────── */}
-			{error && <div className="rounded-lg border border-lv-red/30 bg-lv-red/10 px-4 py-3 text-sm text-lv-red">{error}</div>}
+			{error && <div className="rounded-lg border border-accent-red bg-transparent px-4 py-3 text-sm text-accent-red">{error}</div>}
 
 			{/* ── Response ───────────────────────────────────────────── */}
 			{response && (
@@ -742,17 +742,17 @@ export function PurgePage() {
 						<CardTitle className={cn(T.sectionHeading, 'flex items-center gap-2')}>
 							{response.success ? (
 								<>
-									<CheckCircle className="h-4 w-4 text-lv-green" />
-									<span className="text-lv-green">Success</span>
+									<CheckCircle className="h-4 w-4 text-state-ok" />
+									<span className="text-state-ok">Success</span>
 								</>
 							) : (
 								<>
 									{response.status === 403 ? (
-										<ShieldAlert className="h-4 w-4 text-lv-peach" />
+										<ShieldAlert className="h-4 w-4 text-state-warn" />
 									) : (
-										<XCircle className="h-4 w-4 text-lv-red" />
+										<XCircle className="h-4 w-4 text-accent-red" />
 									)}
-									<span className={response.status === 403 ? 'text-lv-peach' : 'text-lv-red'}>
+									<span className={response.status === 403 ? 'text-state-warn' : 'text-accent-red'}>
 										{response.status === 401
 											? 'Unauthorized'
 											: response.status === 403
@@ -771,7 +771,7 @@ export function PurgePage() {
 							<div className="space-y-1.5">
 								{response.errors.map((err, i) => (
 									<div key={i} className="flex items-start gap-2 text-sm">
-										<Ban className="mt-0.5 h-3.5 w-3.5 shrink-0 text-lv-red" />
+										<Ban className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-red" />
 										<span className="text-foreground">{err.message}</span>
 									</div>
 								))}
@@ -781,10 +781,10 @@ export function PurgePage() {
 						{/* Denied items (policy violations) */}
 						{response.denied.length > 0 && (
 							<div className="space-y-1.5">
-								<p className={cn(T.formLabel, 'text-lv-peach')}>Denied targets</p>
+								<p className={cn(T.formLabel, 'text-state-warn')}>Denied targets</p>
 								<div className="flex flex-wrap gap-1.5">
 									{response.denied.map((item, i) => (
-										<span key={i} className="inline-flex items-center rounded-md bg-lv-red/10 px-2 py-0.5 font-data text-xs text-lv-red">
+										<span key={i} className="inline-flex items-center rounded-md bg-transparent px-2 py-0.5 font-data text-xs text-accent-red">
 											{item}
 										</span>
 									))}
@@ -795,7 +795,7 @@ export function PurgePage() {
 						{/* Raw response (collapsible for debugging) */}
 						<details className="group">
 							<summary className="cursor-pointer text-xs text-muted-foreground hover:text-foreground">Raw response</summary>
-							<pre className="mt-2 overflow-auto rounded-lg bg-lovelace-950 p-4 font-data text-xs leading-relaxed text-foreground">
+							<pre className="mt-2 overflow-auto rounded-lg bg-background p-4 font-data text-xs leading-relaxed text-foreground">
 								{JSON.stringify(response.data, null, 2)}
 							</pre>
 						</details>

@@ -134,16 +134,16 @@ function StatementEditor({ index, statement, onChange, onRemove, canRemove }: St
 					<SelectTrigger
 						className={cn(
 							'w-[90px] h-6 text-[10px] font-semibold border',
-							statement.effect === 'deny' ? 'bg-lv-red/20 text-lv-red border-lv-red/30' : 'bg-lv-green/20 text-lv-green border-lv-green/30',
+							statement.effect === 'deny' ? 'bg-transparent text-accent-red border-accent-red' : 'bg-transparent text-state-ok border-state-ok',
 						)}
 					>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="allow" className="text-xs text-lv-green">
+						<SelectItem value="allow" className="text-xs text-state-ok">
 							ALLOW
 						</SelectItem>
-						<SelectItem value="deny" className="text-xs text-lv-red">
+						<SelectItem value="deny" className="text-xs text-accent-red">
 							DENY
 						</SelectItem>
 					</SelectContent>
@@ -153,7 +153,7 @@ function StatementEditor({ index, statement, onChange, onRemove, canRemove }: St
 						type="button"
 						variant="ghost"
 						size="icon"
-						className="ml-auto h-7 w-7 text-muted-foreground hover:text-lv-red"
+						className="ml-auto h-7 w-7 text-muted-foreground hover:text-accent-red"
 						onClick={onRemove}
 					>
 						<Trash2 className="h-3.5 w-3.5" />
@@ -182,8 +182,8 @@ function StatementEditor({ index, statement, onChange, onRemove, canRemove }: St
 													className={cn(
 														'rounded-md border px-2.5 py-1 text-xs font-data transition-colors',
 														active
-															? 'border-lv-purple/50 bg-lv-purple/20 text-lv-purple'
-															: 'border-border text-muted-foreground hover:border-lv-purple/30 hover:text-foreground',
+															? 'border-accent bg-muted text-accent'
+															: 'border-border text-muted-foreground hover:border-accent hover:text-foreground',
 													)}
 												>
 													{a.label}
@@ -191,7 +191,7 @@ function StatementEditor({ index, statement, onChange, onRemove, canRemove }: St
 											</TooltipTrigger>
 											<TooltipContent side="top">
 												<p className="text-xs">
-													<code className="text-lv-cyan">{a.value}</code> — {a.description}
+													<code className="text-accent">{a.value}</code> — {a.description}
 												</p>
 											</TooltipContent>
 										</Tooltip>
@@ -218,8 +218,8 @@ function StatementEditor({ index, statement, onChange, onRemove, canRemove }: St
 							className="text-xs font-data"
 						/>
 						<p className={cn(T.muted, 'italic')}>
-							Use <code className="text-lv-cyan">bucket:name</code> for bucket-level, <code className="text-lv-cyan">object:bucket/*</code>{' '}
-							for objects, or <code className="text-lv-cyan">*</code> for everything.
+							Use <code className="text-accent">bucket:name</code> for bucket-level, <code className="text-accent">object:bucket/*</code>{' '}
+							for objects, or <code className="text-accent">*</code> for everything.
 						</p>
 					</div>
 
@@ -310,24 +310,24 @@ function ImportAwsDialog({ onImport }: ImportDialogProps) {
 						}}
 					/>
 
-					{error && <div className="rounded-md border border-lv-red/30 bg-lv-red/10 p-3 text-xs text-lv-red">{error}</div>}
+					{error && <div className="rounded-md border border-accent-red bg-transparent p-3 text-xs text-accent-red">{error}</div>}
 
 					{result && (
 						<div className="space-y-3">
-							<div className="rounded-md border border-lv-green/30 bg-lv-green/10 p-3">
-								<p className="text-xs font-medium text-lv-green">
+							<div className="rounded-md border border-state-ok bg-transparent p-3">
+								<p className="text-xs font-medium text-state-ok">
 									Converted {result.policy.statements.length} statement{result.policy.statements.length !== 1 ? 's' : ''}
 								</p>
 							</div>
 
 							{result.warnings.length > 0 && (
-								<div className="rounded-md border border-lv-yellow/30 bg-lv-yellow/10 p-3 space-y-1">
-									<div className="flex items-center gap-1.5 text-xs font-medium text-lv-yellow">
+								<div className="rounded-md border border-state-warn bg-transparent p-3 space-y-1">
+									<div className="flex items-center gap-1.5 text-xs font-medium text-state-warn">
 										<AlertTriangle className="h-3 w-3" />
 										Warnings
 									</div>
 									{result.warnings.map((w, i) => (
-										<p key={i} className="text-xs text-lv-yellow/80 pl-4.5">
+										<p key={i} className="text-xs text-state-warn pl-4.5">
 											{w}
 										</p>
 									))}

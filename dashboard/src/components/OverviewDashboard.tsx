@@ -127,9 +127,9 @@ function DonutPie({ data, colorFor }: { data: { name: string; value: number }[];
 					formatter={(value: string, entry: any) => {
 						const pct = entry?.payload?.percent;
 						return (
-							<span style={{ color: '#8c8474' }}>
+							<span style={{ color: 'var(--color-ink-muted)' }}>
 								{value}
-								{typeof pct === 'number' ? <span style={{ color: '#5a5446' }}> {(pct * 100).toFixed(0)}%</span> : null}
+								{typeof pct === 'number' ? <span style={{ color: 'var(--color-hairline-strong)' }}> {(pct * 100).toFixed(0)}%</span> : null}
 							</span>
 						);
 					}}
@@ -196,14 +196,14 @@ interface StatCardProps {
 }
 
 const TONE_ICON_BG: Record<HealthLevel, string> = {
-	ok: 'bg-status-ok/15 text-status-ok',
-	warn: 'bg-status-warn/15 text-status-warn',
-	crit: 'bg-status-danger/15 text-status-danger',
+	ok: 'bg-transparent text-state-ok',
+	warn: 'bg-transparent text-state-warn',
+	crit: 'bg-transparent text-accent-red',
 };
 const TONE_VALUE: Record<HealthLevel, string> = {
 	ok: '',
-	warn: 'text-status-warn',
-	crit: 'text-status-danger',
+	warn: 'text-state-warn',
+	crit: 'text-accent-red',
 };
 
 function StatCard({ label, value, icon, iconBg, tone }: StatCardProps) {
@@ -265,10 +265,10 @@ function statusTooltip(status: number): string {
 function StatusBadge({ status }: { status: number }) {
 	const tip = statusTooltip(status);
 	let badge: React.ReactNode;
-	if (status >= 200 && status < 300) badge = <Badge className="bg-lv-green/20 text-lv-green border-lv-green/30">{status}</Badge>;
-	else if (status === 429) badge = <Badge className="bg-lv-peach/20 text-lv-peach border-lv-peach/30">{status}</Badge>;
-	else if (status === 403) badge = <Badge className="bg-lv-red-bright/20 text-lv-red-bright border-lv-red-bright/30">{status}</Badge>;
-	else if (status >= 400) badge = <Badge className="bg-lv-red/20 text-lv-red border-lv-red/30">{status}</Badge>;
+	if (status >= 200 && status < 300) badge = <Badge className="bg-transparent text-state-ok border-state-ok">{status}</Badge>;
+	else if (status === 429) badge = <Badge className="bg-transparent text-state-warn border-state-warn">{status}</Badge>;
+	else if (status === 403) badge = <Badge className="bg-transparent text-accent-red border-accent-red">{status}</Badge>;
+	else if (status >= 400) badge = <Badge className="bg-transparent text-accent-red border-accent-red">{status}</Badge>;
 	else badge = <Badge className="bg-muted/20 text-muted-foreground">{status}</Badge>;
 	return <WithTip tip={tip}>{badge}</WithTip>;
 }
@@ -413,16 +413,16 @@ const SOURCE_ICON_MAP: Record<string, React.ComponentType<{ className?: string }
 };
 
 const SOURCE_ICON_COLOR: Record<string, string> = {
-	purge: 'text-lv-purple',
-	s3: 'text-lv-cyan',
-	dns: 'text-lv-green',
-	d1: 'text-lv-purple',
-	kv: 'text-lv-cyan',
-	workers: 'text-lv-green',
-	queues: 'text-lv-peach',
-	vectorize: 'text-lv-blue',
-	hyperdrive: 'text-lv-red-bright',
-	supabase: 'text-lv-peach',
+	purge: 'text-accent',
+	s3: 'text-accent',
+	dns: 'text-state-ok',
+	d1: 'text-accent',
+	kv: 'text-accent',
+	workers: 'text-state-ok',
+	queues: 'text-state-warn',
+	vectorize: 'text-accent',
+	hyperdrive: 'text-accent-red',
+	supabase: 'text-state-warn',
 };
 
 const SOURCE_TIP: Record<string, string> = {
@@ -586,9 +586,9 @@ export function OverviewDashboard() {
 	const totalRequests = purgeTotal + s3Total + dnsTotal + cfTotal + supaTotal;
 
 	const HEALTH_DOT: Record<HealthLevel, string> = {
-		ok: 'bg-lv-green',
-		warn: 'bg-lv-peach',
-		crit: 'bg-lv-red',
+		ok: 'bg-state-ok',
+		warn: 'bg-state-warn',
+		crit: 'bg-accent-red',
 	};
 
 	const surfaceHealth = computeSurfaceHealth({
@@ -661,12 +661,12 @@ export function OverviewDashboard() {
 		: [];
 
 	const CF_SERVICE_COLORS: Record<string, string> = {
-		D1: '#b08fc4',
-		KV: '#6bbfae',
-		Workers: '#6fab58',
-		Queues: '#d9b96a',
-		Vectorize: '#7fa8c9',
-		Hyperdrive: '#ff5460',
+		D1: 'var(--color-cat-plum)',
+		KV: 'var(--color-cat-teal)',
+		Workers: 'var(--color-state-ok)',
+		Queues: 'var(--color-state-warn)',
+		Vectorize: 'var(--color-cat-blue)',
+		Hyperdrive: 'var(--color-accent-red)',
 	};
 
 	// Supabase category breakdown
@@ -689,16 +689,16 @@ export function OverviewDashboard() {
 		...(supaTotal > 0 ? [{ name: 'Supabase', value: supaTotal }] : []),
 	];
 	const TRAFFIC_COLORS: Record<string, string> = {
-		Purge: '#b08fc4',
-		S3: '#6bbfae',
-		DNS: '#6fab58',
-		D1: '#b08fc4',
-		KV: '#6bbfae',
-		Workers: '#6fab58',
-		Queues: '#d9b96a',
-		Vectorize: '#7fa8c9',
-		Hyperdrive: '#ff5460',
-		Supabase: '#d9b96a',
+		Purge: 'var(--color-cat-plum)',
+		S3: 'var(--color-cat-teal)',
+		DNS: 'var(--color-state-ok)',
+		D1: 'var(--color-cat-plum)',
+		KV: 'var(--color-cat-teal)',
+		Workers: 'var(--color-state-ok)',
+		Queues: 'var(--color-state-warn)',
+		Vectorize: 'var(--color-cat-blue)',
+		Hyperdrive: 'var(--color-accent-red)',
+		Supabase: 'var(--color-state-warn)',
 	};
 
 	// Combined avg latency
@@ -743,7 +743,7 @@ export function OverviewDashboard() {
 					<button
 						onClick={() => fetchData()}
 						disabled={loading}
-						className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
+						className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
 					>
 						<RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
 						Refresh
@@ -751,7 +751,7 @@ export function OverviewDashboard() {
 				</div>
 
 				{/* ── Error ──────────────────────────────────────────────── */}
-				{error && <div className="rounded-lg border border-lv-red/30 bg-lv-red/10 px-4 py-3 text-sm text-lv-red">{error}</div>}
+				{error && <div className="rounded-lg border border-accent-red bg-transparent px-4 py-3 text-sm text-accent-red">{error}</div>}
 
 				{/* ── Loading ────────────────────────────────────────────── */}
 				{loading && <LoadingSkeleton />}
@@ -800,10 +800,10 @@ export function OverviewDashboard() {
 														</div>
 													</TableCell>
 													<TableCell className={T.tableCellNumeric}>{formatNumber(h.total)}</TableCell>
-													<TableCell className={cn(T.tableCellNumeric, h.errorRate >= WARN_ERROR_PCT && 'text-lv-red')}>
+													<TableCell className={cn(T.tableCellNumeric, h.errorRate >= WARN_ERROR_PCT && 'text-accent-red')}>
 														{h.errorRate.toFixed(1)}%
 													</TableCell>
-													<TableCell className={cn(T.tableCellNumeric, h.count5xx > 0 && 'text-lv-red')}>
+													<TableCell className={cn(T.tableCellNumeric, h.count5xx > 0 && 'text-accent-red')}>
 														{h.count5xx > 0 ? (
 															<a href={analyticsLink({ source: h.surface, status: '5xx' })} className="hover:underline">
 																{h.count5xx}
@@ -819,7 +819,7 @@ export function OverviewDashboard() {
 															<div className="flex flex-wrap gap-1.5">
 																{h.signals.map((sig) => (
 																	<a key={sig.id} href={analyticsLink({ source: 'supabase', signal: sig.id })}>
-																		<Badge className="bg-lv-peach/20 text-lv-peach border-lv-peach/30 hover:bg-lv-peach/30">{sig.label}</Badge>
+																		<Badge className="bg-transparent text-state-warn border-state-warn hover:bg-muted">{sig.label}</Badge>
 																	</a>
 																))}
 															</div>
@@ -838,33 +838,33 @@ export function OverviewDashboard() {
 							<StatCard
 								label="Total Requests"
 								value={formatNumber(totalRequests)}
-								icon={<Activity className="h-5 w-5 text-lv-green" />}
-								iconBg="bg-lv-green/15"
+								icon={<Activity className="h-5 w-5 text-state-ok" />}
+								iconBg="bg-transparent"
 							/>
 							<StatCard
 								label="Avg Latency"
 								value={`${avgLatency} ms`}
-								icon={<Timer className="h-5 w-5 text-lv-blue" />}
-								iconBg="bg-lv-blue/15"
+								icon={<Timer className="h-5 w-5 text-accent" />}
+								iconBg="bg-muted"
 							/>
 							<StatCard
 								label="Error Rate"
 								value={`${errorPct}%`}
 								icon={<AlertTriangle className="h-5 w-5" />}
-								iconBg="bg-lv-red/15"
+								iconBg="bg-transparent"
 								tone={worstLevel}
 							/>
 							<StatCard
 								label="URLs Purged"
 								value={formatNumber(purgeSummary?.total_urls_purged ?? 0)}
-								icon={<Link className="h-5 w-5 text-lv-peach" />}
-								iconBg="bg-lv-peach/15"
+								icon={<Link className="h-5 w-5 text-state-warn" />}
+								iconBg="bg-transparent"
 							/>
 							<StatCard
 								label="Collapsed %"
 								value={`${collapsedPct}%`}
-								icon={<Layers className="h-5 w-5 text-lv-blue" />}
-								iconBg="bg-lv-blue/15"
+								icon={<Layers className="h-5 w-5 text-accent" />}
+								iconBg="bg-muted"
 							/>
 						</div>
 
@@ -873,22 +873,22 @@ export function OverviewDashboard() {
 							<ResourceStat
 								label="Active Keys"
 								value={String(resourceCounts.activeKeys)}
-								icon={<Key className="h-4 w-4 text-lv-purple" />}
+								icon={<Key className="h-4 w-4 text-accent" />}
 							/>
 							<ResourceStat
 								label="S3 Credentials"
 								value={String(resourceCounts.activeS3Creds)}
-								icon={<Shield className="h-4 w-4 text-lv-cyan" />}
+								icon={<Shield className="h-4 w-4 text-accent" />}
 							/>
 							<ResourceStat
 								label="Upstream Tokens"
 								value={String(resourceCounts.activeUpstreamTokens)}
-								icon={<Zap className="h-4 w-4 text-lv-peach" />}
+								icon={<Zap className="h-4 w-4 text-state-warn" />}
 							/>
 							<ResourceStat
 								label="Upstream R2"
 								value={String(resourceCounts.activeUpstreamR2)}
-								icon={<Database className="h-4 w-4 text-lv-green" />}
+								icon={<Database className="h-4 w-4 text-state-ok" />}
 							/>
 						</div>
 
@@ -903,14 +903,14 @@ export function OverviewDashboard() {
 										<ComposedChart data={timeseries} margin={{ top: 4, right: 12, bottom: 0, left: 8 }}>
 											<defs>
 												<linearGradient id="gradTotal" x1="0" y1="0" x2="0" y2="1">
-													<stop offset="0%" stopColor="#6fab58" stopOpacity={0.4} />
-													<stop offset="100%" stopColor="#6fab58" stopOpacity={0} />
+													<stop offset="0%" stopColor="var(--color-state-ok)" stopOpacity={0.4} />
+													<stop offset="100%" stopColor="var(--color-state-ok)" stopOpacity={0} />
 												</linearGradient>
 											</defs>
-											<CartesianGrid strokeDasharray="3 3" stroke="#3a342a" />
+											<CartesianGrid strokeDasharray="3 3" stroke="var(--color-hairline)" />
 											<XAxis
 												dataKey="bucket"
-												tick={{ fontSize: 10, fill: '#8c8474' }}
+												tick={{ fontSize: 10, fill: 'var(--color-ink-muted)' }}
 												tickFormatter={(v: number) => {
 													const d = new Date(v);
 													// A chart spanning under a day formats every tick to the same
@@ -923,11 +923,11 @@ export function OverviewDashboard() {
 												interval="preserveStartEnd"
 												minTickGap={60}
 											/>
-											<YAxis yAxisId="left" tick={{ fontSize: 10, fill: '#8c8474' }} width={50} />
+											<YAxis yAxisId="left" tick={{ fontSize: 10, fill: 'var(--color-ink-muted)' }} width={50} />
 											{/* Errors get their own scale -- on the shared axis a handful of errors
 											    against hundreds of total requests renders as a flat line pinned to
 											    zero, hiding the exact incident this chart most needs to surface. */}
-											<YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fill: '#ff5460' }} width={40} allowDecimals={false} />
+											<YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fill: 'var(--color-accent-red)' }} width={40} allowDecimals={false} />
 											<Tooltip
 												contentStyle={CHART_TOOLTIP_STYLE.contentStyle}
 												itemStyle={CHART_TOOLTIP_STYLE.itemStyle}
@@ -943,11 +943,11 @@ export function OverviewDashboard() {
 												}
 												formatter={(value: number, name: string) => [formatNumber(value), name === 'total' ? 'Requests' : 'Errors']}
 											/>
-											<Area yAxisId="left" type="monotone" dataKey="total" stroke="#6fab58" fill="url(#gradTotal)" strokeWidth={2} dot={false} />
+											<Area yAxisId="left" type="monotone" dataKey="total" stroke="var(--color-state-ok)" fill="url(#gradTotal)" strokeWidth={2} dot={false} />
 											{/* Line, not Area -- on its own independent right-axis scale, a filled
 											    Area would visually dominate the chart despite representing far
 											    fewer absolute requests than the total-volume series on the left. */}
-											<Line yAxisId="right" type="monotone" dataKey="errors" stroke="#ff5460" strokeWidth={1.5} dot={false} />
+											<Line yAxisId="right" type="monotone" dataKey="errors" stroke="var(--color-accent-red)" strokeWidth={1.5} dot={false} />
 										</ComposedChart>
 									</ResponsiveContainer>
 								</CardContent>
@@ -976,7 +976,7 @@ export function OverviewDashboard() {
 											{trafficPie.length === 0 ? (
 												<p className={cn(T.muted, 'py-12 text-center')}>No data</p>
 											) : (
-												<DonutPie data={trafficPie} colorFor={(name) => TRAFFIC_COLORS[name] ?? '#7fa8c9'} />
+												<DonutPie data={trafficPie} colorFor={(name) => TRAFFIC_COLORS[name] ?? 'var(--color-cat-blue)'} />
 											)}
 										</CardContent>
 									</Card>
@@ -992,8 +992,8 @@ export function OverviewDashboard() {
 											) : (
 												<ResponsiveContainer width="100%" height={260}>
 													<BarChart data={barData} layout="vertical" margin={{ top: 0, right: 12, bottom: 0, left: 8 }}>
-														<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} />
-														<YAxis type="category" dataKey="status" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} width={40} />
+														<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} />
+														<YAxis type="category" dataKey="status" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} width={40} />
 														<Tooltip
 															contentStyle={CHART_TOOLTIP_STYLE.contentStyle}
 															itemStyle={CHART_TOOLTIP_STYLE.itemStyle}
@@ -1026,7 +1026,7 @@ export function OverviewDashboard() {
 												) : (
 													<DonutPie
 														data={purgeTypePie}
-														colorFor={(name) => PURGE_TYPE_COLORS[name as keyof typeof PURGE_TYPE_COLORS] ?? '#7fa8c9'}
+														colorFor={(name) => PURGE_TYPE_COLORS[name as keyof typeof PURGE_TYPE_COLORS] ?? 'var(--color-cat-blue)'}
 													/>
 												)}
 											</CardContent>
@@ -1045,8 +1045,8 @@ export function OverviewDashboard() {
 												) : (
 													<ResponsiveContainer width="100%" height={260}>
 														<BarChart data={s3OpPie} layout="vertical" margin={{ top: 0, right: 12, bottom: 0, left: 8 }}>
-															<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} />
-															<YAxis type="category" dataKey="name" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} width={100} />
+															<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} />
+															<YAxis type="category" dataKey="name" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} width={100} />
 															<Tooltip
 																contentStyle={CHART_TOOLTIP_STYLE.contentStyle}
 																itemStyle={CHART_TOOLTIP_STYLE.itemStyle}
@@ -1088,8 +1088,8 @@ export function OverviewDashboard() {
 												) : (
 													<ResponsiveContainer width="100%" height={260}>
 														<BarChart data={dnsActionPie} layout="vertical" margin={{ top: 0, right: 12, bottom: 0, left: 8 }}>
-															<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} />
-															<YAxis type="category" dataKey="name" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} width={100} />
+															<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} />
+															<YAxis type="category" dataKey="name" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} width={100} />
 															<Tooltip
 																contentStyle={CHART_TOOLTIP_STYLE.contentStyle}
 																itemStyle={CHART_TOOLTIP_STYLE.itemStyle}
@@ -1115,7 +1115,7 @@ export function OverviewDashboard() {
 												<CardTitle className={T.sectionHeading}>CF Services</CardTitle>
 											</CardHeader>
 											<CardContent>
-												<DonutPie data={cfServicePie} colorFor={(name) => CF_SERVICE_COLORS[name] ?? '#7fa8c9'} />
+												<DonutPie data={cfServicePie} colorFor={(name) => CF_SERVICE_COLORS[name] ?? 'var(--color-cat-blue)'} />
 											</CardContent>
 										</Card>
 									)}
@@ -1129,8 +1129,8 @@ export function OverviewDashboard() {
 											<CardContent>
 												<ResponsiveContainer width="100%" height={260}>
 													<BarChart data={cfActionPie} layout="vertical" margin={{ top: 0, right: 12, bottom: 0, left: 8 }}>
-														<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} />
-														<YAxis type="category" dataKey="name" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} width={120} />
+														<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} />
+														<YAxis type="category" dataKey="name" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} width={120} />
 														<Tooltip
 															contentStyle={CHART_TOOLTIP_STYLE.contentStyle}
 															itemStyle={CHART_TOOLTIP_STYLE.itemStyle}
@@ -1155,8 +1155,8 @@ export function OverviewDashboard() {
 											<CardContent>
 												<ResponsiveContainer width="100%" height={260}>
 													<BarChart data={supaCategoryPie} layout="vertical" margin={{ top: 0, right: 12, bottom: 0, left: 8 }}>
-														<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} />
-														<YAxis type="category" dataKey="name" tick={{ fontSize: T.chartAxisTick, fill: '#8c8474' }} width={120} />
+														<XAxis type="number" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} />
+														<YAxis type="category" dataKey="name" tick={{ fontSize: T.chartAxisTick, fill: 'var(--color-ink-muted)' }} width={120} />
 														<Tooltip
 															contentStyle={CHART_TOOLTIP_STYLE.contentStyle}
 															itemStyle={CHART_TOOLTIP_STYLE.itemStyle}

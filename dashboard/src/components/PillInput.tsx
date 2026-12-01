@@ -110,14 +110,14 @@ export function PillInput({ values, onChange, placeholder, validate, max, classN
 				className={cn(
 					'flex min-h-[38px] flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent px-2.5 py-1.5 shadow-sm transition-colors',
 					'focus-within:ring-1 focus-within:ring-ring',
-					error && 'border-lv-red',
+					error && 'border-accent-red',
 				)}
 				onClick={() => inputRef.current?.focus()}
 			>
 				{values.map((value, i) => (
 					<span
 						key={`${value}-${i}`}
-						className="inline-flex items-center gap-1 rounded-md bg-lv-purple/15 px-2 py-0.5 font-data text-xs text-lv-purple"
+						className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 font-data text-xs text-accent"
 					>
 						<span className="max-w-[260px] truncate">{value}</span>
 						<button
@@ -126,7 +126,7 @@ export function PillInput({ values, onChange, placeholder, validate, max, classN
 								e.stopPropagation();
 								removeValue(i);
 							}}
-							className="rounded-sm p-0.5 transition-colors hover:bg-lv-purple/20"
+							className="rounded-sm p-0.5 transition-colors hover:bg-muted"
 							aria-label={`Remove ${value}`}
 						>
 							<X className="h-3 w-3" />
@@ -155,7 +155,7 @@ export function PillInput({ values, onChange, placeholder, validate, max, classN
 					/>
 				)}
 			</div>
-			{error && <p className="text-xs text-lv-red">{error}</p>}
+			{error && <p className="text-xs text-accent-red">{error}</p>}
 		</div>
 	);
 }

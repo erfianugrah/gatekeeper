@@ -293,7 +293,7 @@ function CreateTokenDialog({ onCreated }: CreateTokenDialogProps) {
 						</Label>
 					</div>
 
-					{error && <p className="text-sm text-lv-red">{error}</p>}
+					{error && <p className="text-sm text-accent-red">{error}</p>}
 				</div>
 
 				<DialogFooter>
@@ -429,14 +429,14 @@ export function UpstreamTokensPage() {
 			<WarningsBanner warnings={warnings} onDismiss={() => setWarnings([])} />
 
 			{/* ── Error ──────────────────────────────────────────── */}
-			{error && <div className="rounded-lg border border-lv-red/30 bg-lv-red/10 px-4 py-3 text-sm text-lv-red">{error}</div>}
+			{error && <div className="rounded-lg border border-accent-red bg-transparent px-4 py-3 text-sm text-accent-red">{error}</div>}
 
 			{/* ── Bulk actions bar ────────────────────────────────── */}
 			{selectedIds.size > 0 && (
-				<div className="flex items-center gap-3 rounded-lg border border-lv-purple/30 bg-lv-purple/10 px-4 py-2">
-					<span className="text-sm font-data text-lv-purple">{selectedIds.size} selected</span>
+				<div className="flex items-center gap-3 rounded-lg border border-accent bg-muted px-4 py-2">
+					<span className="text-sm font-data text-accent">{selectedIds.size} selected</span>
 					<div className="ml-auto flex gap-2">
-						<Button size="sm" variant="outline" className="text-lv-red border-lv-red/30" onClick={handleBulkDelete} disabled={bulkLoading}>
+						<Button size="sm" variant="outline" className="text-accent-red border-accent-red" onClick={handleBulkDelete} disabled={bulkLoading}>
 							{bulkLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
 							Delete ({selectedIds.size})
 						</Button>
@@ -511,7 +511,7 @@ export function UpstreamTokensPage() {
 													className="text-muted-foreground hover:text-foreground"
 													title="Copy full ID"
 												>
-													{copiedId === t.id ? <Check className="h-3 w-3 text-lv-green" /> : <Copy className="h-3 w-3" />}
+													{copiedId === t.id ? <Check className="h-3 w-3 text-state-ok" /> : <Copy className="h-3 w-3" />}
 												</button>
 											</div>
 										</TableCell>
@@ -527,7 +527,7 @@ export function UpstreamTokensPage() {
 											<span title={t.zone_ids}>{formatZoneIds(t.zone_ids)}</span>
 										</TableCell>
 										<TableCell className={T.tableCell}>
-											<span className={isExpired(t.expires_at) ? 'text-lv-red' : undefined}>{formatExpiry(t.expires_at)}</span>
+											<span className={isExpired(t.expires_at) ? 'text-accent-red' : undefined}>{formatExpiry(t.expires_at)}</span>
 										</TableCell>
 										<TableCell className={T.tableCell}>{formatDate(t.created_at)}</TableCell>
 										<TableCell className={T.tableCell}>{t.created_by ?? <span className={T.muted}>--</span>}</TableCell>
@@ -535,7 +535,7 @@ export function UpstreamTokensPage() {
 											<Button
 												size="xs"
 												variant="ghost"
-												className="text-lv-red hover:text-lv-red-bright hover:bg-lv-red/10"
+												className="text-accent-red hover:text-accent-red hover:bg-muted"
 												onClick={() => handleDelete(t.id)}
 												disabled={deletingId === t.id}
 											>

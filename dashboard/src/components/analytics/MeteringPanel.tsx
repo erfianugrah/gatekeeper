@@ -124,7 +124,7 @@ export function MeteringPanel() {
 						onClick={() => setSurface('all')}
 						className={cn(
 							'px-3 py-1 text-xs font-data transition-colors',
-							surface === 'all' ? 'bg-lv-purple/20 text-lv-purple' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+							surface === 'all' ? 'bg-muted text-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 						)}
 					>
 						All (cross-surface)
@@ -135,7 +135,7 @@ export function MeteringPanel() {
 							onClick={() => setSurface(id as SurfaceSel)}
 							className={cn(
 								'px-3 py-1 text-xs font-data transition-colors border-l border-border',
-								surface === id ? 'bg-lv-purple/20 text-lv-purple' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+								surface === id ? 'bg-muted text-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 							)}
 						>
 							{label}
@@ -154,7 +154,7 @@ export function MeteringPanel() {
 									onClick={() => setGroupBy(dim)}
 									className={cn(
 										'px-3 py-1 text-xs font-data transition-colors',
-										groupBy === dim ? 'bg-lv-green/20 text-lv-green' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+										groupBy === dim ? 'bg-transparent text-state-ok' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 										idx > 0 && 'border-l border-border',
 									)}
 								>
@@ -175,7 +175,7 @@ export function MeteringPanel() {
 								onClick={() => setWindowDays(opt.days)}
 								className={cn(
 									'px-3 py-1 text-xs font-data transition-colors',
-									windowDays === opt.days ? 'bg-lv-purple/20 text-lv-purple' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+									windowDays === opt.days ? 'bg-muted text-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 									idx > 0 && 'border-l border-border',
 								)}
 							>
@@ -186,7 +186,7 @@ export function MeteringPanel() {
 					<button
 						onClick={() => fetchData()}
 						disabled={loading}
-						className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
+						className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
 					>
 						<RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
 						Refresh
@@ -195,7 +195,7 @@ export function MeteringPanel() {
 			</div>
 
 			{/* ── Error ────────────────────────────────────────────── */}
-			{error && <div className="rounded-lg border border-lv-red/30 bg-lv-red/10 px-4 py-3 text-sm text-lv-red">{error}</div>}
+			{error && <div className="rounded-lg border border-accent-red bg-transparent px-4 py-3 text-sm text-accent-red">{error}</div>}
 
 			{/* ── Loading ──────────────────────────────────────────── */}
 			{loading && (
@@ -249,8 +249,8 @@ export function MeteringPanel() {
 											{row.tenant ? truncateId(row.tenant, 24) : <span className="text-muted-foreground/60 italic">(none)</span>}
 										</TableCell>
 										<TableCell className={T.tableCellNumeric}>{fmtNum(row.total_requests)}</TableCell>
-										<TableCell className={cn(T.tableCellNumeric, 'text-lv-green')}>{fmtUsd(row.total_cost_usd)}</TableCell>
-										<TableCell className={cn(T.tableCellNumeric, row.total_errors > 0 && 'text-lv-red')}>
+										<TableCell className={cn(T.tableCellNumeric, 'text-state-ok')}>{fmtUsd(row.total_cost_usd)}</TableCell>
+										<TableCell className={cn(T.tableCellNumeric, row.total_errors > 0 && 'text-accent-red')}>
 											{fmtNum(row.total_errors)}
 										</TableCell>
 										<TableCell className={T.tableCellNumeric}>{fmtEgress(row.total_egress_bytes)}</TableCell>
@@ -310,11 +310,11 @@ export function MeteringPanel() {
 											<TableCell className={T.tableCellNumeric}>{fmtNum(row.total_requests)}</TableCell>
 											<TableCell className={T.tableCellNumeric}>{fmtNum(row.read_requests)}</TableCell>
 											<TableCell className={T.tableCellNumeric}>{fmtNum(row.write_requests)}</TableCell>
-											<TableCell className={cn(T.tableCellNumeric, row.error_rate_pct > 0 && 'text-lv-red')}>
+											<TableCell className={cn(T.tableCellNumeric, row.error_rate_pct > 0 && 'text-accent-red')}>
 												{row.error_rate_pct.toFixed(1)}%
 											</TableCell>
 											<TableCell className={T.tableCellNumeric}>{fmtEgress(row.egress_bytes)}</TableCell>
-											<TableCell className={cn(T.tableCellNumeric, 'text-lv-green')}>{fmtUsd(row.cost_usd)}</TableCell>
+											<TableCell className={cn(T.tableCellNumeric, 'text-state-ok')}>{fmtUsd(row.cost_usd)}</TableCell>
 										</TableRow>
 									);
 								})}

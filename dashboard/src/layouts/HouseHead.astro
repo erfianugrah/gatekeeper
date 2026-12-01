@@ -1,0 +1,22 @@
+---
+// Head tags every page shares: colour scheme, house favicon set, theme-color
+// metas, and the stored-theme script that must run before first paint.
+---
+
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex" />
+<!-- favicons: house icon set (house icon build, source brand/icon.svg) -->
+<link rel="icon" href="/brand/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+<meta name="theme-color" content="#f2f2f2" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#222125" media="(prefers-color-scheme: dark)" />
+<!-- Apply the stored theme before first paint (ThemeToggle key: gatekeeper-theme). -->
+<script is:inline>
+  (function () {
+    try {
+      var t = localStorage.getItem("gatekeeper-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>

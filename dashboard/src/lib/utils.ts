@@ -17,44 +17,44 @@ export async function copyToClipboard(text: string): Promise<boolean> {
 }
 
 // ─── Centralized Color Map ───────────────────────────────────────────
-// McMaster status palette - used across charts, badges, and stat cards.
+// House status palette - used across charts, badges, and stat cards.
 
 export const STATUS_COLORS = {
-	success: '#6fab58', // status-ok - 200 OK
-	error: '#ff5460', // status-danger - 4xx/5xx errors
-	rate_limited: '#d9b96a', // status-warn - 429
-	collapsed: '#7fa8c9', // status-info - collapsed requests
-	denied: '#ff5460', // status-danger - 403 forbidden
+	success: 'var(--color-state-ok)', // state-ok - 200 OK
+	error: 'var(--color-accent-red)', // accent-red - 4xx/5xx errors
+	rate_limited: 'var(--color-state-warn)', // state-warn - 429
+	collapsed: 'var(--color-cat-blue)', // cat-blue - collapsed requests
+	denied: 'var(--color-accent-red)', // accent-red - 403 forbidden
 } as const;
 
 export const PURGE_TYPE_COLORS = {
-	url: '#b08fc4', // status-accent - single-file purge by URL
-	host: '#6bbfae', // status-info-alt - purge by host
-	tag: '#6fab58', // status-ok - purge by cache tag
-	prefix: '#d9b96a', // status-warn - purge by prefix
-	everything: '#ff5460', // status-danger - purge everything
+	url: 'var(--color-cat-plum)', // cat-plum - single-file purge by URL
+	host: 'var(--color-cat-teal)', // cat-teal - purge by host
+	tag: 'var(--color-state-ok)', // state-ok - purge by cache tag
+	prefix: 'var(--color-state-warn)', // state-warn - purge by prefix
+	everything: 'var(--color-accent-red)', // accent-red - purge everything
 } as const;
 
 // S3 operation category colors
 export const S3_OP_COLORS = {
-	read: '#6fab58', // status-ok - GetObject, HeadObject, etc.
-	write: '#b08fc4', // status-accent - PutObject, DeleteObject, etc.
-	list: '#6bbfae', // status-info-alt - ListBuckets, ListObjectsV2, etc.
-	other: '#7fa8c9', // status-info - everything else
+	read: 'var(--color-state-ok)', // state-ok - GetObject, HeadObject, etc.
+	write: 'var(--color-cat-plum)', // cat-plum - PutObject, DeleteObject, etc.
+	list: 'var(--color-cat-teal)', // cat-teal - ListBuckets, ListObjectsV2, etc.
+	other: 'var(--color-cat-blue)', // cat-blue - everything else
 } as const;
 
 // Palette for pie/bar chart series (cycles for arbitrary-length data)
-export const CHART_PALETTE = ['#6fab58', '#d9b96a', '#ff5460', '#8c8474', '#7fa8c9', '#6bbfae', '#b08fc4'] as const;
+export const CHART_PALETTE = ['var(--color-state-ok)', 'var(--color-state-warn)', 'var(--color-accent-red)', 'var(--color-ink-muted)', 'var(--color-cat-blue)', 'var(--color-cat-teal)', 'var(--color-cat-plum)'] as const;
 
-// Shared chart tooltip styling (McMaster ink/paper theme)
+// Shared chart tooltip styling (house ink/paper tokens)
 export const CHART_TOOLTIP_STYLE = {
 	contentStyle: {
-		backgroundColor: '#1f1b14',
-		border: '1px solid #3a342a',
+		backgroundColor: 'var(--color-surface-raised)',
+		border: '1px solid var(--color-hairline)',
 		borderRadius: '0',
 		fontSize: '12px',
-		color: '#e8e0ce',
+		color: 'var(--color-ink)',
 	},
-	itemStyle: { color: '#e8e0ce' },
-	labelStyle: { color: '#8c8474' },
+	itemStyle: { color: 'var(--color-ink)' },
+	labelStyle: { color: 'var(--color-ink-muted)' },
 };

@@ -1,5 +1,7 @@
 ---
 import "../styles/globals.css";
+import HouseHead from "../layouts/HouseHead.astro";
+import { ThemeToggle } from "../ui/house/ThemeToggle";
 import { LoginPage } from "../components/LoginPage";
 ---
 
@@ -8,11 +10,31 @@ import { LoginPage } from "../components/LoginPage";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign in — Gatekeeper</title>
-    <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Sign in - Gatekeeper</title>
+    <HouseHead />
   </head>
-  <body class="bg-lovelace-950 text-foreground antialiased">
-    <LoginPage client:load />
+  <body>
+    <div class="house-page">
+      <header class="house-header">
+        <a href="/dashboard" class="house-home" aria-label="gatekeeper home">
+          <span class="house-app">GATEKEEPER</span>
+          <span class="house-tagline">api gateway</span>
+        </a>
+        <div class="house-controls">
+          <ThemeToggle client:load storageKey="gatekeeper-theme" />
+        </div>
+      </header>
+
+      <main class="house-main">
+        <LoginPage client:load />
+      </main>
+
+      <!-- Colophon: the ea monogram, signature only, no link. -->
+      <footer class="house-footer">
+        <span class="house-copy">
+          <span class="house-ea" role="img" aria-label="by Erfi Anugrah" title="Erfi Anugrah"></span>
+        </span>
+      </footer>
+    </div>
   </body>
 </html>

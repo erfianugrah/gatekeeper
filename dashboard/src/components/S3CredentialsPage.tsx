@@ -196,7 +196,7 @@ function CreateCredentialDialog({ onCreated }: CreateCredentialDialogProps) {
 						) : endpoints.length === 0 ? (
 							<p className="text-sm text-muted-foreground">
 								No R2 endpoints found. Create one in the{' '}
-								<a href="/dashboard/upstream-r2" className="text-lv-blue hover:underline">
+								<a href="/dashboard/upstream-r2" className="text-accent hover:underline">
 									Upstream R2
 								</a>{' '}
 								page first.
@@ -217,12 +217,12 @@ function CreateCredentialDialog({ onCreated }: CreateCredentialDialogProps) {
 								</Select>
 								{selectedEndpoint && (
 									<p className="text-[11px] font-data text-muted-foreground">
-										<Badge className="text-[9px] px-1 py-0 mr-1.5 bg-lv-blue/20 text-lv-blue border-lv-blue/30">R2</Badge>
+										<Badge className="text-[9px] px-1 py-0 mr-1.5 bg-muted text-accent border-accent">R2</Badge>
 										{selectedEndpoint.bucket_names === '*' ? 'All buckets' : `Buckets: ${selectedEndpoint.bucket_names}`}
 										{' — '}
-										<code className="text-lv-cyan">{selectedEndpoint.endpoint}</code>
+										<code className="text-accent">{selectedEndpoint.endpoint}</code>
 										{' — '}
-										<code className="text-lv-purple">{selectedEndpoint.access_key_preview}</code>
+										<code className="text-accent">{selectedEndpoint.access_key_preview}</code>
 									</p>
 								)}
 							</>
@@ -254,7 +254,7 @@ function CreateCredentialDialog({ onCreated }: CreateCredentialDialogProps) {
 						</div>
 					)}
 
-					{error && <p className="text-sm text-lv-red">{error}</p>}
+					{error && <p className="text-sm text-accent-red">{error}</p>}
 				</div>
 
 				<DialogFooter>
@@ -289,14 +289,14 @@ function SecretBanner({ accessKeyId, secretAccessKey, onDismiss }: SecretBannerP
 	};
 
 	return (
-		<div className="rounded-lg border border-lv-green/30 bg-lv-green/10 px-4 py-3 space-y-3">
-			<p className="text-sm font-medium text-lv-green">Credential created! Copy both keys now — the secret will not be shown again.</p>
+		<div className="rounded-lg border border-state-ok bg-transparent px-4 py-3 space-y-3">
+			<p className="text-sm font-medium text-state-ok">Credential created! Copy both keys now — the secret will not be shown again.</p>
 
 			<div className="space-y-2">
 				<div className="space-y-1">
 					<span className={T.formLabel}>Access Key ID</span>
 					<div className="flex items-center gap-2">
-						<code className="flex-1 break-all rounded bg-lovelace-800 px-3 py-1.5 font-data text-xs text-foreground">{accessKeyId}</code>
+						<code className="flex-1 break-all rounded bg-muted px-3 py-1.5 font-data text-xs text-foreground">{accessKeyId}</code>
 						<Button size="sm" variant="outline" onClick={() => handleCopy(accessKeyId, 'akid')}>
 							{copiedField === 'akid' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
 							{copiedField === 'akid' ? 'Copied!' : 'Copy'}
@@ -307,7 +307,7 @@ function SecretBanner({ accessKeyId, secretAccessKey, onDismiss }: SecretBannerP
 				<div className="space-y-1">
 					<span className={T.formLabel}>Secret Access Key</span>
 					<div className="flex items-center gap-2">
-						<code className="flex-1 break-all rounded bg-lovelace-800 px-3 py-1.5 font-data text-xs text-foreground">
+						<code className="flex-1 break-all rounded bg-muted px-3 py-1.5 font-data text-xs text-foreground">
 							{secretAccessKey}
 						</code>
 						<Button size="sm" variant="outline" onClick={() => handleCopy(secretAccessKey, 'sak')}>
@@ -367,7 +367,7 @@ function PolicyPreview({ policyJson }: { policyJson: string }) {
 						<Badge
 							className={cn(
 								'shrink-0 text-[9px] px-1.5 py-0',
-								s.effect === 'deny' ? 'bg-lv-red/20 text-lv-red border-lv-red/30' : 'bg-lv-green/20 text-lv-green border-lv-green/30',
+								s.effect === 'deny' ? 'bg-transparent text-accent-red border-accent-red' : 'bg-transparent text-state-ok border-state-ok',
 							)}
 						>
 							{s.effect === 'deny' ? 'DENY' : 'ALLOW'}
@@ -379,7 +379,7 @@ function PolicyPreview({ policyJson }: { policyJson: string }) {
 			<button
 				type="button"
 				onClick={() => setShowJson(!showJson)}
-				className="text-[10px] text-lv-blue/60 hover:text-lv-blue hover:underline font-data"
+				className="text-[10px] text-accent hover:text-accent hover:underline font-data"
 			>
 				{showJson ? 'Hide JSON' : 'Show JSON'}
 			</button>
@@ -433,31 +433,31 @@ function CredentialDetailRow({ credential, colSpan }: { credential: S3Credential
 					{/* ── Credential metadata ──────────────────────── */}
 					<div className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
 						<DetailField label="access_key_id">
-							<span className="text-lv-cyan">{credential.access_key_id}</span>
+							<span className="text-accent">{credential.access_key_id}</span>
 						</DetailField>
 						<DetailField label="name">
 							<span className="text-foreground">{credential.name}</span>
 						</DetailField>
 						<DetailField label="status">
 							{credential.revoked ? (
-								<span className="text-lv-red font-semibold">Revoked</span>
+								<span className="text-accent-red font-semibold">Revoked</span>
 							) : (
-								<span className="text-lv-green font-semibold">Active</span>
+								<span className="text-state-ok font-semibold">Active</span>
 							)}
 						</DetailField>
 						<DetailField label="created_at">
-							<span className="text-lv-blue">{formatTimestamp(credential.created_at)}</span>
+							<span className="text-accent">{formatTimestamp(credential.created_at)}</span>
 						</DetailField>
 						<DetailField label="expires_at">
 							{credential.expires_at ? (
-								<span className="text-lv-blue">{formatTimestamp(credential.expires_at)}</span>
+								<span className="text-accent">{formatTimestamp(credential.expires_at)}</span>
 							) : (
 								<span className="italic text-muted-foreground/40">never</span>
 							)}
 						</DetailField>
 						<DetailField label="created_by">
 							{credential.created_by ? (
-								<span className="text-lv-cyan">{credential.created_by}</span>
+								<span className="text-accent">{credential.created_by}</span>
 							) : (
 								<span className="italic text-muted-foreground/40">null</span>
 							)}
@@ -488,8 +488,8 @@ function CredentialDetailRow({ credential, colSpan }: { credential: S3Credential
 													className={cn(
 														'text-[10px] px-1.5 py-0',
 														stmt.effect === 'allow'
-															? 'bg-lv-green/20 text-lv-green border-lv-green/30'
-															: 'bg-lv-red/20 text-lv-red border-lv-red/30',
+															? 'bg-transparent text-state-ok border-state-ok'
+															: 'bg-transparent text-accent-red border-accent-red',
 													)}
 												>
 													{stmt.effect.toUpperCase()}
@@ -498,13 +498,13 @@ function CredentialDetailRow({ credential, colSpan }: { credential: S3Credential
 											</div>
 											<div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
 												<span className="text-[11px] font-data text-muted-foreground/70">actions</span>
-												<span className="text-[11px] font-data text-lv-cyan">{stmt.actions.join(', ')}</span>
+												<span className="text-[11px] font-data text-accent">{stmt.actions.join(', ')}</span>
 												<span className="text-[11px] font-data text-muted-foreground/70">resources</span>
-												<span className="text-[11px] font-data text-lv-purple">{stmt.resources.join(', ')}</span>
+												<span className="text-[11px] font-data text-accent">{stmt.resources.join(', ')}</span>
 												{stmt.conditions && stmt.conditions.length > 0 && (
 													<>
 														<span className="text-[11px] font-data text-muted-foreground/70">conditions</span>
-														<span className="text-[11px] font-data text-lv-peach">{summary.replace(/^(Allow|Deny)\s/, '')}</span>
+														<span className="text-[11px] font-data text-state-warn">{summary.replace(/^(Allow|Deny)\s/, '')}</span>
 													</>
 												)}
 											</div>
@@ -514,7 +514,7 @@ function CredentialDetailRow({ credential, colSpan }: { credential: S3Credential
 								<button
 									type="button"
 									onClick={() => setShowJson(!showJson)}
-									className="text-[10px] text-lv-blue/60 hover:text-lv-blue hover:underline font-data"
+									className="text-[10px] text-accent hover:text-accent hover:underline font-data"
 								>
 									{showJson ? 'Hide JSON' : 'Show JSON'}
 								</button>
@@ -678,14 +678,14 @@ export function S3CredentialsPage() {
 
 			{/* ── Bulk actions bar ────────────────────────────────── */}
 			{selectedIds.size > 0 && (
-				<div className="flex items-center gap-3 rounded-lg border border-lv-purple/30 bg-lv-purple/10 px-4 py-2">
-					<span className="text-sm font-data text-lv-purple">{selectedIds.size} selected</span>
+				<div className="flex items-center gap-3 rounded-lg border border-accent bg-muted px-4 py-2">
+					<span className="text-sm font-data text-accent">{selectedIds.size} selected</span>
 					<div className="ml-auto flex gap-2">
 						{selectedActiveCount > 0 && (
 							<Button
 								size="sm"
 								variant="outline"
-								className="text-lv-red border-lv-red/30"
+								className="text-accent-red border-accent-red"
 								onClick={handleBulkRevoke}
 								disabled={bulkLoading}
 							>
@@ -697,7 +697,7 @@ export function S3CredentialsPage() {
 							<Button
 								size="sm"
 								variant="outline"
-								className="text-lv-red border-lv-red/30"
+								className="text-accent-red border-accent-red"
 								onClick={handleBulkDelete}
 								disabled={bulkLoading}
 							>
@@ -718,7 +718,7 @@ export function S3CredentialsPage() {
 			)}
 
 			{/* ── Error ──────────────────────────────────────────── */}
-			{error && <div className="rounded-lg border border-lv-red/30 bg-lv-red/10 px-4 py-3 text-sm text-lv-red">{error}</div>}
+			{error && <div className="rounded-lg border border-accent-red bg-transparent px-4 py-3 text-sm text-accent-red">{error}</div>}
 
 			{/* ── Filter tabs ────────────────────────────────────── */}
 			<div className="flex flex-wrap items-center gap-3">
@@ -732,7 +732,7 @@ export function S3CredentialsPage() {
 								onClick={() => setStatusFilter(t)}
 								className={cn(
 									'px-3 py-1 text-xs font-data transition-colors',
-									statusFilter === t ? 'bg-lv-purple/20 text-lv-purple' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+									statusFilter === t ? 'bg-muted text-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 									t !== 'all' && 'border-l border-border',
 								)}
 							>
@@ -805,7 +805,7 @@ export function S3CredentialsPage() {
 												key={c.access_key_id}
 												className={cn(
 													'cursor-pointer select-none',
-													selectedIds.has(c.access_key_id) && 'bg-lv-purple/5',
+													selectedIds.has(c.access_key_id) && 'bg-muted',
 													isExpanded && 'bg-muted/30',
 												)}
 												onClick={() => toggleExpanded(c.access_key_id)}
@@ -832,9 +832,9 @@ export function S3CredentialsPage() {
 												</TableCell>
 												<TableCell>
 													{c.revoked ? (
-														<Badge className="bg-lv-red/20 text-lv-red border-lv-red/30">Revoked</Badge>
+														<Badge className="bg-transparent text-accent-red border-accent-red">Revoked</Badge>
 													) : (
-														<Badge className="bg-lv-green/20 text-lv-green border-lv-green/30">Active</Badge>
+														<Badge className="bg-transparent text-state-ok border-state-ok">Active</Badge>
 													)}
 												</TableCell>
 												<TableCell className={T.tableCell}>{formatDate(c.created_at)}</TableCell>
@@ -847,7 +847,7 @@ export function S3CredentialsPage() {
 														<Button
 															size="xs"
 															variant="ghost"
-															className="text-lv-red hover:text-lv-red-bright hover:bg-lv-red/10"
+															className="text-accent-red hover:text-accent-red hover:bg-muted"
 															onClick={() => handleRevoke(c.access_key_id)}
 															disabled={revokingId === c.access_key_id}
 														>
@@ -863,7 +863,7 @@ export function S3CredentialsPage() {
 														<Button
 															size="xs"
 															variant="ghost"
-															className="text-muted-foreground hover:text-lv-red hover:bg-lv-red/10"
+															className="text-muted-foreground hover:text-accent-red hover:bg-muted"
 															onClick={() => handleDelete(c.access_key_id)}
 															disabled={deletingId === c.access_key_id}
 														>

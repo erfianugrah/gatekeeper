@@ -1,5 +1,7 @@
 ---
 import "../styles/globals.css";
+import HouseHead from "./HouseHead.astro";
+import { ThemeToggle } from "../ui/house/ThemeToggle";
 
 interface Props {
   title?: string;
@@ -9,30 +11,17 @@ interface Props {
 const { title = "gatekeeper", active = "overview" } = Astro.props;
 
 const navLinks = [
-  { id: "overview", label: "Overview", href: "/dashboard", icon: "grid", section: "" },
-  { id: "purge", label: "Purge", href: "/dashboard/purge", icon: "zap", section: "Operations" },
-  { id: "keys", label: "API Keys", href: "/dashboard/keys", icon: "key", section: "Access" },
-  { id: "s3-credentials", label: "S3 Credentials", href: "/dashboard/s3-credentials", icon: "s3", section: "Access" },
-  { id: "upstream-tokens", label: "Upstream Tokens", href: "/dashboard/upstream-tokens", icon: "token", section: "Upstream" },
-  { id: "upstream-r2", label: "Upstream R2", href: "/dashboard/upstream-r2", icon: "bucket", section: "Upstream" },
-  { id: "analytics", label: "Analytics", href: "/dashboard/analytics", icon: "list", section: "Observability" },
-  { id: "metering", label: "Metering", href: "/dashboard/metering", icon: "gauge", section: "Observability" },
-  { id: "admin-tokens", label: "Admin Tokens", href: "/dashboard/admin-tokens", icon: "shield", section: "System" },
-  { id: "settings", label: "Settings", href: "/dashboard/settings", icon: "settings", section: "System" },
+  { id: "overview", label: "Overview", href: "/dashboard" },
+  { id: "purge", label: "Purge", href: "/dashboard/purge" },
+  { id: "keys", label: "API Keys", href: "/dashboard/keys" },
+  { id: "s3-credentials", label: "S3 Credentials", href: "/dashboard/s3-credentials" },
+  { id: "upstream-tokens", label: "Upstream Tokens", href: "/dashboard/upstream-tokens" },
+  { id: "upstream-r2", label: "Upstream R2", href: "/dashboard/upstream-r2" },
+  { id: "analytics", label: "Analytics", href: "/dashboard/analytics" },
+  { id: "metering", label: "Metering", href: "/dashboard/metering" },
+  { id: "admin-tokens", label: "Admin Tokens", href: "/dashboard/admin-tokens" },
+  { id: "settings", label: "Settings", href: "/dashboard/settings" },
 ];
-
-// Group nav links by section for collapsible rendering
-const standaloneLinks = navLinks.filter((l) => !l.section);
-const sectionOrder: string[] = [];
-const sectionMap = new Map<string, typeof navLinks>();
-for (const link of navLinks) {
-  if (!link.section) continue;
-  if (!sectionMap.has(link.section)) {
-    sectionOrder.push(link.section);
-    sectionMap.set(link.section, []);
-  }
-  sectionMap.get(link.section)!.push(link);
-}
 ---
 
 <!doctype html>
@@ -40,298 +29,69 @@ for (const link of navLinks) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <HouseHead />
     <title>{title}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body class="h-screen overflow-hidden bg-background text-foreground antialiased">
-    <div class="flex h-screen overflow-hidden">
-      <!-- Sidebar -->
-      <aside
-        id="sidebar"
-        class="hidden w-60 flex-shrink-0 overflow-y-auto border-r border-border bg-lovelace-950 md:block"
-      >
-        <div class="flex h-full flex-col">
-          <!-- Logo area -->
-          <div class="flex h-14 items-center gap-2 border-b border-border px-4">
-            <div class="flex h-8 w-8 items-center justify-center rounded-md bg-lv-purple/10">
-              <svg
-                class="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linejoin="round"
-              >
-                <path class="text-lv-purple" d="M12 2 L3 6.5 L3 12 C3 18.5 6.8 23 12 24.5 C17.2 23 21 18.5 21 12 L21 6.5 Z" stroke="currentColor" />
-                <circle cx="12" cy="11" r="2.5" fill="currentColor" class="text-lv-purple" />
-                <rect x="11" y="13" width="2" height="4" rx="0.8" fill="currentColor" class="text-lv-purple" />
-              </svg>
-            </div>
-            <span
-              class="text-sm font-bold tracking-wider text-lv-purple"
-            >
-               GATEKEEPER
+  <body>
+    <div class="house-page">
+      <header class="house-header">
+        <a href="/dashboard" class="house-home" aria-label="gatekeeper home">
+          <span class="house-app">GATEKEEPER</span>
+          <span class="house-tagline">api gateway</span>
+        </a>
+        <div class="house-controls">
+          <!-- Status indicator: the word carries the state, the dot repeats it -->
+          <span id="health-indicator" class="house-meta inline-flex items-center gap-2">
+            <span id="health-dot" class="inline-block h-2 w-2 bg-muted-foreground"></span>
+            <span id="health-text">CHECKING...</span>
+          </span>
+          <span id="user-info" class="hidden items-center gap-2">
+            <span class="house-meta inline-flex items-baseline gap-2">
+              <span id="user-email" class="truncate"></span>
+              <span id="user-role" class="house-label"></span>
             </span>
-          </div>
-
-          <!-- Navigation -->
-          <nav class="flex-1 space-y-1 px-2 py-4">
-            {/* Standalone links (no section) */}
-            {standaloneLinks.map((link) => (
-              <a
-                href={link.href}
-                class:list={[
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
-                  active === link.id
-                    ? "bg-lv-purple/10 text-lv-purple"
-                    : "text-muted-foreground hover:bg-accent hover:text-foreground",
-                ]}
-              >
-                {link.icon === "grid" && (
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
-                    <rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
-                  </svg>
-                )}
-                <span>{link.label}</span>
-              </a>
-            ))}
-
-            {/* Collapsible sections */}
-            {sectionOrder.map((section) => {
-              const links = sectionMap.get(section)!;
-              const hasActive = links.some((l) => l.id === active);
-              return (
-                <div class="nav-section" data-section={section}>
-                  <button
-                    class="nav-section-toggle flex w-full items-center gap-1.5 px-3 pt-4 pb-1 group"
-                    type="button"
-                    data-section={section}
-                  >
-                    <svg
-                      class="nav-chevron h-3 w-3 text-muted-foreground/60 transition-transform"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <polyline points="9 18 15 12 9 6" />
-                    </svg>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/60 group-hover:text-muted-foreground transition-colors">
-                      {section}
-                    </span>
-                  </button>
-                  <div class="nav-section-links" data-section={section} data-has-active={hasActive ? "true" : "false"}>
-                    {links.map((link) => (
-                      <a
-                        href={link.href}
-                        class:list={[
-                          "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
-                          active === link.id
-                            ? "bg-lv-purple/10 text-lv-purple"
-                            : "text-muted-foreground hover:bg-accent hover:text-foreground",
-                        ]}
-                      >
-                        {link.icon === "key" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
-                          </svg>
-                        )}
-                        {link.icon === "list" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" />
-                            <line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" />
-                            <line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
-                          </svg>
-                        )}
-                        {link.icon === "gauge" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
-                            <path d="M13.4 12.6 19 7" />
-                            <path d="M4 20a8 8 0 1 1 16 0" />
-                          </svg>
-                        )}
-                        {link.icon === "zap" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                          </svg>
-                        )}
-                        {link.icon === "s3" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />
-                            <path d="M14 2v5h5" /><path d="M3 15h6" /><path d="M6 12l-3 3 3 3" />
-                          </svg>
-                        )}
-                        {link.icon === "token" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                          </svg>
-                        )}
-                        {link.icon === "bucket" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <ellipse cx="12" cy="5" rx="9" ry="3" />
-                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
-                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-                          </svg>
-                        )}
-                        {link.icon === "server" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2" /><rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
-                            <line x1="6" y1="6" x2="6.01" y2="6" /><line x1="6" y1="18" x2="6.01" y2="18" />
-                          </svg>
-                        )}
-                        {link.icon === "shield" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            <path d="M9 12l2 2 4-4" />
-                          </svg>
-                        )}
-                        {link.icon === "settings" && (
-                          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="3" />
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-                          </svg>
-                        )}
-                        <span>{link.label}</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </nav>
-
-          <!-- User / Footer -->
-          <div class="border-t border-border px-4 py-3 space-y-2">
-            <div id="user-info" class="hidden">
-              <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                  <div id="user-email" class="truncate text-xs font-medium text-foreground"></div>
-                  <div class="flex items-center gap-1.5">
-                    <span id="user-role" class="text-[10px] uppercase tracking-wider text-muted-foreground"></span>
-                  </div>
-                </div>
-                <a
-                  id="logout-btn"
-                  href="#"
-                  class="flex-shrink-0 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                  title="Sign out"
-                >
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                    <polyline points="16 17 21 12 16 7" />
-                    <line x1="21" y1="12" x2="9" y2="12" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="text-[10px] text-muted-foreground/50">Gatekeeper</div>
-          </div>
+            <a id="logout-btn" href="#" class="house-icon-btn" aria-label="Sign out" title="Sign out">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 4H5v16h4" />
+                <path d="M16 8l4 4-4 4" />
+                <path d="M20 12H9" />
+              </svg>
+            </a>
+          </span>
+          <ThemeToggle client:load storageKey="gatekeeper-theme" />
         </div>
-      </aside>
+      </header>
 
-      <!-- Main content area -->
-      <div class="flex flex-1 flex-col overflow-hidden">
-        <!-- Header -->
-        <header
-          class="flex h-14 items-center justify-between border-b border-border bg-lovelace-950/50 px-6"
-        >
-          <!-- Mobile menu button -->
-          <button
-            class="inline-flex items-center justify-center rounded-md p-2 text-muted-foreground hover:bg-accent md:hidden"
-            aria-label="Toggle menu"
-            id="mobile-menu-btn"
-          >
-            <svg
-              class="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          </button>
+      <nav class="house-nav" aria-label="Sections">
+        {navLinks.map((link) => (
+          <a href={link.href} aria-current={active === link.id ? "page" : undefined}>{link.label}</a>
+        ))}
+      </nav>
 
-          <h1 class="text-sm font-medium text-foreground">
-            {title}
-          </h1>
+      <main id="main-content" class="house-main">
+        <slot />
+      </main>
 
-          <div class="flex items-center gap-3">
-            <!-- Status indicator -->
-            <div id="health-indicator" class="flex items-center gap-2">
-              <span class="relative flex h-2 w-2">
-                <span
-                  id="health-ping"
-                  class="absolute inline-flex h-full w-full rounded-full bg-muted-foreground opacity-75"
-                ></span>
-                <span
-                  id="health-dot"
-                  class="relative inline-flex h-2 w-2 rounded-full bg-muted-foreground"
-                ></span>
-              </span>
-              <span id="health-text" class="text-xs text-muted-foreground">CHECKING...</span>
-            </div>
-          </div>
-        </header>
-
-        <!-- Page content -->
-        <main id="main-content" class="flex-1 overflow-y-auto p-6">
-          <slot />
-
-          <!-- Scroll to top button -->
-          <button
-            id="scroll-top-btn"
-            class="fixed bottom-6 right-6 z-40 hidden h-10 w-10 items-center justify-center rounded-full border border-border bg-lovelace-950/90 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-            aria-label="Scroll to top"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="18 15 12 9 6 15" />
-            </svg>
-          </button>
-        </main>
-      </div>
+      <!-- Colophon: the ea monogram, signature only, no link. -->
+      <footer class="house-footer">
+        <span class="house-copy">
+          <span class="house-ea" role="img" aria-label="by Erfi Anugrah" title="Erfi Anugrah"></span>
+        </span>
+      </footer>
     </div>
-
-    <!-- Scroll to top -->
-    <script>
-      const mainEl = document.getElementById("main-content");
-      const scrollBtn = document.getElementById("scroll-top-btn");
-      if (mainEl && scrollBtn) {
-        mainEl.addEventListener("scroll", () => {
-          if (mainEl.scrollTop > 400) {
-            scrollBtn.classList.remove("hidden");
-            scrollBtn.classList.add("flex");
-          } else {
-            scrollBtn.classList.add("hidden");
-            scrollBtn.classList.remove("flex");
-          }
-        });
-        scrollBtn.addEventListener("click", () => {
-          mainEl.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
-    </script>
 
     <!-- Health check -->
     <script>
       (function () {
         const dot = document.getElementById("health-dot");
-        const ping = document.getElementById("health-ping");
         const text = document.getElementById("health-text");
-        if (!dot || !ping || !text) return;
+        if (!dot || !text) return;
 
         function setStatus(ok: boolean) {
-          const color = ok ? "bg-lv-green" : "bg-lv-red";
-          const remove = ok ? "bg-lv-red" : "bg-lv-green";
+          const color = ok ? "bg-state-ok" : "bg-accent-red";
+          const remove = ok ? "bg-accent-red" : "bg-state-ok";
           dot.classList.remove("bg-muted-foreground", remove);
           dot.classList.add(color);
-          ping.classList.remove("bg-muted-foreground", remove);
-          ping.classList.add(color);
           text.textContent = ok ? "HEALTHY" : "UNHEALTHY";
         }
 
@@ -374,6 +134,7 @@ for (const link of navLinks) {
           userEmail.textContent = me.email ?? "API Key";
           userRole.textContent = me.role ?? "";
           userInfo.classList.remove("hidden");
+          userInfo.classList.add("inline-flex");
 
           if (me.logoutUrl) {
             logoutBtn.setAttribute("href", me.logoutUrl);
@@ -384,79 +145,6 @@ for (const link of navLinks) {
           // Silently fail — user just won't see identity
         }
       })();
-    </script>
-
-    <!-- Collapsible sidebar sections -->
-    <script>
-      (function () {
-        const STORAGE_KEY = "gk-nav-collapsed";
-        let collapsed: Set<string>;
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          collapsed = raw ? new Set(JSON.parse(raw)) : new Set();
-        } catch {
-          collapsed = new Set();
-        }
-
-        function persist() {
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...collapsed])); } catch {}
-        }
-
-        function applyState(section: string) {
-          const linksEl = document.querySelector<HTMLElement>(`.nav-section-links[data-section="${section}"]`);
-          const chevron = document.querySelector<SVGElement>(`.nav-section[data-section="${section}"] .nav-chevron`);
-          if (!linksEl) return;
-          if (collapsed.has(section)) {
-            linksEl.style.display = "none";
-            if (chevron) chevron.style.transform = "rotate(0deg)";
-          } else {
-            linksEl.style.display = "";
-            if (chevron) chevron.style.transform = "rotate(90deg)";
-          }
-        }
-
-        // Apply initial state — never collapse a section containing the active link
-        document.querySelectorAll<HTMLElement>(".nav-section-links").forEach((el) => {
-          const section = el.dataset.section!;
-          if (el.dataset.hasActive === "true") collapsed.delete(section);
-          applyState(section);
-        });
-
-        // Attach toggle handlers
-        document.querySelectorAll<HTMLButtonElement>(".nav-section-toggle").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const section = btn.dataset.section!;
-            if (collapsed.has(section)) collapsed.delete(section);
-            else collapsed.add(section);
-            persist();
-            applyState(section);
-          });
-        });
-      })();
-    </script>
-
-    <!-- Mobile nav overlay -->
-    <script>
-      const btn = document.getElementById("mobile-menu-btn");
-      const sidebar = document.getElementById("sidebar");
-      if (btn && sidebar) {
-        btn.addEventListener("click", () => {
-          sidebar.classList.toggle("hidden");
-          sidebar.classList.toggle("fixed");
-          sidebar.classList.toggle("inset-0");
-          sidebar.classList.toggle("z-50");
-          sidebar.classList.toggle("w-60");
-        });
-        // Close sidebar when clicking a link on mobile
-        sidebar.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => {
-            if (sidebar.classList.contains("fixed")) {
-              sidebar.classList.add("hidden");
-              sidebar.classList.remove("fixed", "inset-0", "z-50");
-            }
-          });
-        });
-      }
     </script>
   </body>
 </html>

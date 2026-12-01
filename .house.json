@@ -1,0 +1,17 @@
+{
+  "css": "dashboard/src/styles/globals.css",
+  "name": "gatekeeper",
+  "public": "dashboard/public",
+  "register": "tech",
+  "src": [
+    "dashboard/src"
+  ],
+  "urls": [],
+  "live": "https://gate.erfi.io/",
+  "card": "dotfiles#324",
+  "icon": {
+    "src": "brand/icon.svg",
+    "out": "dashboard/public/brand",
+    "accent": "#475569"
+  }
+}

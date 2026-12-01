@@ -247,7 +247,7 @@ function CreateEndpointDialog({ onCreated }: CreateEndpointDialogProps) {
 						</Label>
 					</div>
 
-					{error && <p className="text-sm text-lv-red">{error}</p>}
+					{error && <p className="text-sm text-accent-red">{error}</p>}
 				</div>
 
 				<DialogFooter>
@@ -385,14 +385,14 @@ export function UpstreamR2Page() {
 			<WarningsBanner warnings={warnings} onDismiss={() => setWarnings([])} />
 
 			{/* ── Error ──────────────────────────────────────────── */}
-			{error && <div className="rounded-lg border border-lv-red/30 bg-lv-red/10 px-4 py-3 text-sm text-lv-red">{error}</div>}
+			{error && <div className="rounded-lg border border-accent-red bg-transparent px-4 py-3 text-sm text-accent-red">{error}</div>}
 
 			{/* ── Bulk actions bar ────────────────────────────────── */}
 			{selectedIds.size > 0 && (
-				<div className="flex items-center gap-3 rounded-lg border border-lv-purple/30 bg-lv-purple/10 px-4 py-2">
-					<span className="text-sm font-data text-lv-purple">{selectedIds.size} selected</span>
+				<div className="flex items-center gap-3 rounded-lg border border-accent bg-muted px-4 py-2">
+					<span className="text-sm font-data text-accent">{selectedIds.size} selected</span>
 					<div className="ml-auto flex gap-2">
-						<Button size="sm" variant="outline" className="text-lv-red border-lv-red/30" onClick={handleBulkDelete} disabled={bulkLoading}>
+						<Button size="sm" variant="outline" className="text-accent-red border-accent-red" onClick={handleBulkDelete} disabled={bulkLoading}>
 							{bulkLoading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
 							Delete ({selectedIds.size})
 						</Button>
@@ -467,7 +467,7 @@ export function UpstreamR2Page() {
 													className="text-muted-foreground hover:text-foreground"
 													title="Copy full ID"
 												>
-													{copiedId === ep.id ? <Check className="h-3 w-3 text-lv-green" /> : <Copy className="h-3 w-3" />}
+													{copiedId === ep.id ? <Check className="h-3 w-3 text-state-ok" /> : <Copy className="h-3 w-3" />}
 												</button>
 											</div>
 										</TableCell>
@@ -483,7 +483,7 @@ export function UpstreamR2Page() {
 											<span title={ep.bucket_names}>{formatBuckets(ep.bucket_names)}</span>
 										</TableCell>
 										<TableCell className={T.tableCell}>
-											<span className={isExpired(ep.expires_at) ? 'text-lv-red' : undefined}>{formatExpiry(ep.expires_at)}</span>
+											<span className={isExpired(ep.expires_at) ? 'text-accent-red' : undefined}>{formatExpiry(ep.expires_at)}</span>
 										</TableCell>
 										<TableCell className={T.tableCell}>{formatDate(ep.created_at)}</TableCell>
 										<TableCell className={T.tableCell}>{ep.created_by ?? <span className={T.muted}>--</span>}</TableCell>
@@ -491,7 +491,7 @@ export function UpstreamR2Page() {
 											<Button
 												size="xs"
 												variant="ghost"
-												className="text-lv-red hover:text-lv-red-bright hover:bg-lv-red/10"
+												className="text-accent-red hover:text-accent-red hover:bg-muted"
 												onClick={() => handleDelete(ep.id)}
 												disabled={deletingId === ep.id}
 											>

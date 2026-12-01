@@ -108,31 +108,31 @@ function coloredValue(field: DetailField): React.ReactNode {
 
 	switch (type) {
 		case 'id':
-			return <span className="text-lv-cyan">{String(value)}</span>;
+			return <span className="text-accent">{String(value)}</span>;
 		case 'status': {
 			const n = Number(value);
-			if (n >= 200 && n < 300) return <span className="text-lv-green font-semibold">{n}</span>;
-			if (n === 429) return <span className="text-lv-peach font-semibold">{n}</span>;
-			if (n >= 400) return <span className="text-lv-red font-semibold">{n}</span>;
+			if (n >= 200 && n < 300) return <span className="text-state-ok font-semibold">{n}</span>;
+			if (n === 429) return <span className="text-state-warn font-semibold">{n}</span>;
+			if (n >= 400) return <span className="text-accent-red font-semibold">{n}</span>;
 			return <span className="font-semibold">{n}</span>;
 		}
 		case 'duration':
 			return (
-				<span className="text-lv-peach">
+				<span className="text-state-warn">
 					{value} <span className="text-muted-foreground">ms</span>
 				</span>
 			);
 		case 'bytes': {
 			const b = Number(value);
 			const label = b < 1024 ? `${b} B` : b < 1024 * 1024 ? `${(b / 1024).toFixed(1)} KB` : `${(b / (1024 * 1024)).toFixed(2)} MB`;
-			return <span className="text-lv-blue">{label}</span>;
+			return <span className="text-accent">{label}</span>;
 		}
 		case 'number':
-			return <span className="text-lv-purple">{String(value)}</span>;
+			return <span className="text-accent">{String(value)}</span>;
 		case 'timestamp':
-			return <span className="text-lv-blue">{String(value)}</span>;
+			return <span className="text-accent">{String(value)}</span>;
 		case 'operation':
-			return <span className="text-lv-green font-medium">{String(value)}</span>;
+			return <span className="text-state-ok font-medium">{String(value)}</span>;
 		default:
 			return <span className="text-foreground">{String(value)}</span>;
 	}

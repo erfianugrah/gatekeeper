@@ -48,17 +48,17 @@ const SOURCE_LABELS: Record<string, string> = {
 
 /** Badge color classes keyed by source. Falls back to neutral muted style. */
 const SOURCE_BADGE_CLASSES: Record<string, string> = {
-	purge: 'bg-lv-purple/20 text-lv-purple border-lv-purple/30',
-	s3: 'bg-lv-cyan/20 text-lv-cyan border-lv-cyan/30',
-	dns: 'bg-lv-green/20 text-lv-green border-lv-green/30',
-	supabase: 'bg-lv-green/20 text-lv-green border-lv-green/30',
-	supabase_membership: 'bg-lv-blue/20 text-lv-blue border-lv-blue/30',
-	d1: 'bg-lv-purple/20 text-lv-purple border-lv-purple/30',
-	kv: 'bg-lv-cyan/20 text-lv-cyan border-lv-cyan/30',
-	workers: 'bg-lv-green/20 text-lv-green border-lv-green/30',
-	queues: 'bg-lv-peach/20 text-lv-peach border-lv-peach/30',
-	vectorize: 'bg-lv-blue/20 text-lv-blue border-lv-blue/30',
-	hyperdrive: 'bg-lv-red-bright/20 text-lv-red-bright border-lv-red-bright/30',
+	purge: 'bg-muted text-accent border-accent',
+	s3: 'bg-muted text-accent border-accent',
+	dns: 'bg-transparent text-state-ok border-state-ok',
+	supabase: 'bg-transparent text-state-ok border-state-ok',
+	supabase_membership: 'bg-muted text-accent border-accent',
+	d1: 'bg-muted text-accent border-accent',
+	kv: 'bg-muted text-accent border-accent',
+	workers: 'bg-transparent text-state-ok border-state-ok',
+	queues: 'bg-transparent text-state-warn border-state-warn',
+	vectorize: 'bg-muted text-accent border-accent',
+	hyperdrive: 'bg-transparent text-accent-red border-accent-red',
 };
 
 /** Icon component keyed by source. */
@@ -95,15 +95,15 @@ export function WithTooltip({ tip, children }: { tip: string; children: React.Re
 export function purgeTypeBadgeClass(type?: string): string {
 	switch (type) {
 		case 'url':
-			return 'bg-lv-purple/20 text-lv-purple border-lv-purple/30';
+			return 'bg-muted text-accent border-accent';
 		case 'host':
-			return 'bg-lv-cyan/20 text-lv-cyan border-lv-cyan/30';
+			return 'bg-muted text-accent border-accent';
 		case 'tag':
-			return 'bg-lv-green/20 text-lv-green border-lv-green/30';
+			return 'bg-transparent text-state-ok border-state-ok';
 		case 'prefix':
-			return 'bg-lv-peach/20 text-lv-peach border-lv-peach/30';
+			return 'bg-transparent text-state-warn border-state-warn';
 		case 'everything':
-			return 'bg-lv-red-bright/20 text-lv-red-bright border-lv-red-bright/30';
+			return 'bg-transparent text-accent-red border-accent-red';
 		default:
 			return 'bg-muted/20 text-muted-foreground border-muted/30';
 	}
@@ -123,13 +123,13 @@ export function statusBadge(status: number): React.ReactNode {
 	const tip = statusTooltip(status);
 	let badge: React.ReactNode;
 	if (status >= 200 && status < 300) {
-		badge = <Badge className="bg-lv-green/20 text-lv-green border-lv-green/30">{status}</Badge>;
+		badge = <Badge className="bg-transparent text-state-ok border-state-ok">{status}</Badge>;
 	} else if (status === 429) {
-		badge = <Badge className="bg-lv-peach/20 text-lv-peach border-lv-peach/30">{status}</Badge>;
+		badge = <Badge className="bg-transparent text-state-warn border-state-warn">{status}</Badge>;
 	} else if (status === 403) {
-		badge = <Badge className="bg-lv-red-bright/20 text-lv-red-bright border-lv-red-bright/30">{status}</Badge>;
+		badge = <Badge className="bg-transparent text-accent-red border-accent-red">{status}</Badge>;
 	} else if (status >= 400) {
-		badge = <Badge className="bg-lv-red/20 text-lv-red border-lv-red/30">{status}</Badge>;
+		badge = <Badge className="bg-transparent text-accent-red border-accent-red">{status}</Badge>;
 	} else {
 		badge = <Badge variant="secondary">{status}</Badge>;
 	}

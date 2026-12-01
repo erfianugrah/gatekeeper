@@ -130,12 +130,12 @@ function PillsInput({ values, onChange, placeholder }: PillsInputProps) {
 				<Badge
 					key={`${v}-${i}`}
 					variant="secondary"
-					className="gap-0.5 px-1.5 py-0 text-[11px] font-data bg-lv-purple/15 text-lv-purple border-lv-purple/25 hover:bg-lv-purple/25"
+					className="gap-0.5 px-1.5 py-0 text-[11px] font-data bg-muted text-accent border-accent hover:bg-muted"
 				>
 					{v}
 					<button
 						type="button"
-						className="ml-0.5 hover:text-lv-red transition-colors"
+						className="ml-0.5 hover:text-accent-red transition-colors"
 						onClick={(e) => {
 							e.stopPropagation();
 							removeValue(i);
@@ -242,7 +242,7 @@ function LeafRow({ condition, onChange, onRemove, fields, operators, applicable 
 					type="button"
 					variant="ghost"
 					size="icon"
-					className="h-9 w-9 shrink-0 text-muted-foreground hover:text-lv-red"
+					className="h-9 w-9 shrink-0 text-muted-foreground hover:text-accent-red"
 					onClick={onRemove}
 				>
 					<Trash2 className="h-3.5 w-3.5" />
@@ -251,7 +251,7 @@ function LeafRow({ condition, onChange, onRemove, fields, operators, applicable 
 
 			{/* Inapplicable warning */}
 			{!applicable && fieldDef && (
-				<p className="text-[10px] text-lv-peach flex items-center gap-1">
+				<p className="text-[10px] text-state-warn flex items-center gap-1">
 					<Info className="h-3 w-3" />
 					<span>
 						<strong>{fieldDef.label}</strong> only applies to {fieldDef.appliesTo?.join(', ') ?? 'specific'} actions. This condition will
@@ -365,9 +365,9 @@ function ConditionNode({
 		updateChildren(next);
 	};
 
-	const borderColor = groupType === 'any' ? 'border-lv-yellow/30' : 'border-lv-cyan/30';
-	const bgColor = groupType === 'any' ? 'bg-lv-yellow/5' : 'bg-lv-cyan/5';
-	const labelColor = groupType === 'any' ? 'text-lv-yellow' : 'text-lv-cyan';
+	const borderColor = groupType === 'any' ? 'border-state-warn' : 'border-accent';
+	const bgColor = groupType === 'any' ? 'bg-transparent' : 'bg-muted';
+	const labelColor = groupType === 'any' ? 'text-state-warn' : 'text-accent';
 
 	return (
 		<div className={cn('rounded-md border pl-3 pr-2 py-2 space-y-2', borderColor, bgColor)}>
@@ -394,7 +394,7 @@ function ConditionNode({
 					type="button"
 					variant="ghost"
 					size="icon"
-					className="ml-auto h-6 w-6 text-muted-foreground hover:text-lv-red"
+					className="ml-auto h-6 w-6 text-muted-foreground hover:text-accent-red"
 					onClick={onRemove}
 				>
 					<Trash2 className="h-3 w-3" />
@@ -417,7 +417,7 @@ function ConditionNode({
 										className={cn(
 											'text-[10px] font-semibold uppercase tracking-widest transition-colors rounded px-2 py-0.5',
 											'hover:bg-muted/50 cursor-pointer',
-											groupType === 'all' ? 'text-lv-cyan' : 'text-lv-yellow',
+											groupType === 'all' ? 'text-accent' : 'text-state-warn',
 										)}
 										title={groupType === 'all' ? 'Click to switch to OR (any match)' : 'Click to switch to AND (all match)'}
 									>
@@ -589,7 +589,7 @@ export function ConditionEditor({ conditions, onChange, fields, operators, defau
 									className={cn(
 										'text-[10px] font-semibold uppercase tracking-widest transition-colors rounded px-2 py-0.5',
 										'hover:bg-muted/50 cursor-pointer',
-										joinMode === 'and' ? 'text-lv-cyan' : 'text-lv-yellow',
+										joinMode === 'and' ? 'text-accent' : 'text-state-warn',
 									)}
 									title={joinMode === 'and' ? 'Click to switch to OR (any match)' : 'Click to switch to AND (all match)'}
 								>
@@ -648,7 +648,7 @@ export function ConditionEditor({ conditions, onChange, fields, operators, defau
 								onMouseDown={(e) => e.stopPropagation()}
 								onClick={(e) => addGroup('any', e)}
 							>
-								<span className="font-medium text-lv-yellow">OR group</span>
+								<span className="font-medium text-state-warn">OR group</span>
 								<span className="text-muted-foreground">at least one</span>
 							</button>
 							<button
@@ -658,7 +658,7 @@ export function ConditionEditor({ conditions, onChange, fields, operators, defau
 								onMouseDown={(e) => e.stopPropagation()}
 								onClick={(e) => addGroup('all', e)}
 							>
-								<span className="font-medium text-lv-cyan">AND group</span>
+								<span className="font-medium text-accent">AND group</span>
 								<span className="text-muted-foreground">every one</span>
 							</button>
 						</div>

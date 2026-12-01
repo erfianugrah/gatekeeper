@@ -249,17 +249,17 @@ export function SettingsPage() {
 						{totalKeys} keys
 					</Badge>
 					{overrideCount > 0 ? (
-						<Badge className="bg-lv-amber/20 text-lv-amber border-lv-amber/30 text-xs font-data">
+						<Badge className="bg-transparent text-state-warn border-state-warn text-xs font-data">
 							{overrideCount} override{overrideCount !== 1 ? 's' : ''}
 						</Badge>
 					) : (
-						<Badge className="bg-lv-green/20 text-lv-green border-lv-green/30 text-xs font-data">All defaults</Badge>
+						<Badge className="bg-transparent text-state-ok border-state-ok text-xs font-data">All defaults</Badge>
 					)}
 				</div>
 			)}
 
 			{/* ── Error ──────────────────────────────────────────── */}
-			{error && <div className="rounded-lg border border-lv-red/30 bg-lv-red/10 px-4 py-3 text-sm text-lv-red">{error}</div>}
+			{error && <div className="rounded-lg border border-accent-red bg-transparent px-4 py-3 text-sm text-accent-red">{error}</div>}
 
 			{/* ── Loading ────────────────────────────────────────── */}
 			{loading && <ConfigSkeleton />}
@@ -353,7 +353,7 @@ export function SettingsPage() {
 																</TableCell>
 																<TableCell>
 																	{isOverridden ? (
-																		<Badge className="bg-lv-amber/20 text-lv-amber border-lv-amber/30">Override</Badge>
+																		<Badge className="bg-transparent text-state-warn border-state-warn">Override</Badge>
 																	) : (
 																		<Badge variant="outline" className="text-muted-foreground">
 																			Default
@@ -377,7 +377,7 @@ export function SettingsPage() {
 																				<Button
 																					size="xs"
 																					variant="ghost"
-																					className="text-lv-green hover:text-lv-green hover:bg-lv-green/10"
+																					className="text-state-ok hover:text-state-ok hover:bg-muted"
 																					onClick={handleSave}
 																					disabled={saving}
 																				>
@@ -403,7 +403,7 @@ export function SettingsPage() {
 																					<Button
 																						size="xs"
 																						variant="ghost"
-																						className="text-lv-amber hover:text-lv-amber hover:bg-lv-amber/10"
+																						className="text-state-warn hover:text-state-warn hover:bg-muted"
 																						onClick={() => handleReset(key)}
 																						disabled={resettingKey === key}
 																					>

@@ -23,8 +23,8 @@ function fmtDate(ms: number | null): string {
 }
 
 function roleTone(role: AdminRole): string {
-	if (role === 'admin') return 'text-lv-red';
-	if (role === 'operator') return 'text-lv-purple';
+	if (role === 'admin') return 'text-accent-red';
+	if (role === 'operator') return 'text-accent';
 	return 'text-muted-foreground';
 }
 
@@ -106,14 +106,14 @@ function CreateTokenDialog({ onCreated }: { onCreated: () => void }) {
 
 				{created ? (
 					<div className="space-y-3">
-						<div className="flex items-start gap-2 rounded-md border border-lv-green/30 bg-lv-green/10 p-3">
-							<AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-lv-green" />
-							<p className="text-sm font-medium text-lv-green">Copy this token now. It will not be shown again.</p>
+						<div className="flex items-start gap-2 rounded-md border border-state-ok bg-transparent p-3">
+							<AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-state-ok" />
+							<p className="text-sm font-medium text-state-ok">Copy this token now. It will not be shown again.</p>
 						</div>
 						<div className="flex items-center gap-2">
 							<code className="flex-1 truncate rounded bg-muted px-2 py-1.5 font-data text-xs">{created.token}</code>
 							<Button size="sm" variant="outline" onClick={handleCopy}>
-								{copied ? <Check className="h-4 w-4 text-lv-green" /> : <Copy className="h-4 w-4" />}
+								{copied ? <Check className="h-4 w-4 text-state-ok" /> : <Copy className="h-4 w-4" />}
 							</Button>
 						</div>
 						<dl className="grid grid-cols-2 gap-y-1 text-xs">
@@ -174,7 +174,7 @@ function CreateTokenDialog({ onCreated }: { onCreated: () => void }) {
 								</Select>
 							</div>
 						</div>
-						{error && <p className="text-xs text-lv-red">{error}</p>}
+						{error && <p className="text-xs text-accent-red">{error}</p>}
 						<DialogFooter>
 							<Button size="sm" variant="outline" onClick={() => handleOpenChange(false)}>
 								Cancel
@@ -251,7 +251,7 @@ export function AdminTokensPage() {
 					</CardTitle>
 				</CardHeader>
 				<CardContent className="p-0">
-					{error && <p className="px-4 py-3 text-xs text-lv-red">{error}</p>}
+					{error && <p className="px-4 py-3 text-xs text-accent-red">{error}</p>}
 					{loading ? (
 						<p className="px-4 py-6 text-center text-xs text-muted-foreground">Loading...</p>
 					) : tokens.length === 0 ? (
@@ -284,7 +284,7 @@ export function AdminTokensPage() {
 													Revoked
 												</Badge>
 											) : (
-												<Badge variant="outline" className="text-lv-green">
+												<Badge variant="outline" className="text-state-ok">
 													Active
 												</Badge>
 											)}
@@ -297,7 +297,7 @@ export function AdminTokensPage() {
 												<Button
 													size="sm"
 													variant="ghost"
-													className="text-lv-red hover:text-lv-red"
+													className="text-accent-red hover:text-accent-red"
 													onClick={() => handleRevoke(t.id)}
 													disabled={revoking === t.id}
 												>

@@ -1,7 +1,7 @@
 // ─── JSON Syntax Highlighter ────────────────────────────────────────
-// Renders pretty-printed JSON with Lovelace theme colors.
-// Keys → lv-cyan, strings → lv-green, numbers → lv-purple,
-// booleans → lv-peach, null → muted-foreground, punctuation → dimmed.
+// Renders pretty-printed JSON with house token colors.
+// Keys → accent, strings → state-ok, numbers → accent,
+// booleans → state-warn, null → muted-foreground, punctuation → dimmed.
 
 /** Tokenize a JSON string into typed spans for coloring. */
 function tokenize(json: string): { type: 'key' | 'string' | 'number' | 'boolean' | 'null' | 'punct' | 'ws'; text: string }[] {
@@ -44,10 +44,10 @@ function tokenize(json: string): { type: 'key' | 'string' | 'number' | 'boolean'
 }
 
 const COLOR_MAP: Record<string, string> = {
-	key: 'text-lv-cyan',
-	string: 'text-lv-green',
-	number: 'text-lv-purple',
-	boolean: 'text-lv-peach',
+	key: 'text-accent',
+	string: 'text-state-ok',
+	number: 'text-accent',
+	boolean: 'text-state-warn',
 	null: 'text-muted-foreground/50 italic',
 	punct: 'text-muted-foreground/40',
 	ws: '',

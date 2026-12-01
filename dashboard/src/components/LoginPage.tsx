@@ -149,7 +149,7 @@ export function LoginPage() {
 	// Loading state
 	if (mode === 'loading') {
 		return (
-			<div className="flex min-h-screen items-center justify-center bg-lovelace-950">
+			<div className="flex min-h-[60vh] items-center justify-center bg-background">
 				<div className="text-muted-foreground text-sm">Loading...</div>
 			</div>
 		);
@@ -159,21 +159,21 @@ export function LoginPage() {
 	const hasSSO = authConfig?.access_enabled === true;
 
 	return (
-		<div className="flex min-h-screen items-center justify-center bg-lovelace-950 p-4">
-			<Card className="relative z-10 w-full max-w-sm border-lovelace-700 bg-lovelace-900">
+		<div className="flex min-h-[60vh] items-center justify-center bg-background p-4">
+			<Card className="relative z-10 w-full max-w-sm border-border bg-background">
 				<CardHeader className="items-center text-center">
 					{/* Shield icon */}
 					<svg className="mb-2 h-12 w-12" viewBox="0 0 24 24" fill="none" strokeWidth="1.6" strokeLinejoin="round">
-						<path d="M12 2 L3 6.5 L3 12 C3 18.5 6.8 23 12 24.5 C17.2 23 21 18.5 21 12 L21 6.5 Z" stroke="#b08fc4" />
-						<circle cx="12" cy="11" r="2.5" fill="#b08fc4" />
-						<rect x="11" y="13" width="2" height="4" rx="0.8" fill="#b08fc4" />
+						<path d="M12 2 L3 6.5 L3 12 C3 18.5 6.8 23 12 24.5 C17.2 23 21 18.5 21 12 L21 6.5 Z" stroke="currentColor" />
+						<circle cx="12" cy="11" r="2.5" fill="currentColor" />
+						<rect x="11" y="13" width="2" height="4" rx="0.8" fill="currentColor" />
 					</svg>
 					<CardTitle className="text-xl">{isBootstrap ? 'Welcome' : 'Sign in'}</CardTitle>
 					<CardDescription>{isBootstrap ? 'Create your admin account to get started' : 'Gatekeeper Dashboard'}</CardDescription>
 				</CardHeader>
 				<CardContent className="space-y-4">
 					{isBootstrap && (
-						<div className="rounded-md border border-lv-purple/20 bg-lv-purple/5 px-3 py-2 text-xs text-lv-purple">
+						<div className="house-notice">
 							No users exist yet. This form creates the first admin account.
 						</div>
 					)}
@@ -191,7 +191,7 @@ export function LoginPage() {
 							</Button>
 							<div className="relative">
 								<Separator />
-								<span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-lovelace-900 px-2 text-xs text-muted-foreground">
+								<span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-background px-2 text-xs text-muted-foreground">
 									or
 								</span>
 							</div>
@@ -251,7 +251,7 @@ export function LoginPage() {
 							</div>
 						)}
 
-						{error && <div className="rounded-md border border-lv-red/30 bg-lv-red/10 px-3 py-2 text-sm text-lv-red">{error}</div>}
+						{error && <div className="rounded-md border border-accent-red bg-transparent px-3 py-2 text-sm text-accent-red">{error}</div>}
 
 						<Button type="submit" className="w-full" disabled={loading}>
 							{loading

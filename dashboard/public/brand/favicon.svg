@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>@media (prefers-color-scheme: dark){[fill="#222125" i]{fill:#f2f2f2}[fill="#f2f2f2" i]{fill:#222125}[stroke="#222125" i]{stroke:#f2f2f2}[stroke="#f2f2f2" i]{stroke:#222125}}</style>
+  <title>GATEKEEPER</title>
+  
+  <path d="M32 14 L18 19 L18 32 C18 41 25 46 32 50 C39 46 46 41 46 32 L46 19 Z" fill="none" stroke="#222125" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="32" cy="28" r="4" fill="#475569"/>
+  <line x1="32" y1="32" x2="32" y2="40" stroke="#222125" stroke-width="4"/>
+</svg>

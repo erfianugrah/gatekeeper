@@ -1,218 +1,246 @@
+/* gatekeeper dashboard: the technical register of revista-3 (erfianugrah.com).
+   Same frame, type and surfaces as revista; denser body.
+   Wears the house UI (house-ui skill; house check gates it; tokens from
+   `house assets cat tokens.css`, block from `house sync`). */
+/* house-ui structural pilot 2026-11-08: portable shared token subset.
+   CANDIDATE, awaiting owner review. Do not adopt for other apps.
+   Revista-derived base surfaces + slate accent. No Lovelace.
+   revista-3 type: Overpass Mono titles/nav/actions/labels; Inconsolata
+   prose and data. No sans face.
+   bg-cream names kept as compatibility aliases, not descriptions of hue.
+   Apps import or copy this; their own CSS adds app-specific control radii,
+   sliders, data-font selectors and layout rules. */
 @import "tailwindcss";
-@import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
-@import "@fontsource/ibm-plex-mono/600.css";
-@import "@fontsource/ibm-plex-mono/700.css";
+@import "@fontsource/inconsolata/400.css";
+@import "@fontsource/inconsolata/500.css";
+@import "@fontsource/inconsolata/600.css";
+@import "@fontsource/inconsolata/700.css";
 
-/* ---------------------------------------------------------------
-   McMaster-Carr appliance-manual aesthetic (the house warm-dark register).
-   No rounded corners, no shadows, no gradients, no glow. Hairlines
-   only. Gatekeeper has no light-mode toggle today, so this file
-   ships the warm-dark register as the single permanent theme
-   (rather than building an unrequested light/dark switch) -- add a
-   [data-theme="light"] block later if a toggle is ever wanted.
---------------------------------------------------------------- */
+/* Copy with ../../node_modules replaced by the path from your stylesheet to
+   node_modules (Vite resolves relative url()). */
+/* Overpass Mono with cap-centred metrics. Stock ascent/descent (0.883 /
+   0.383 em, cap 0.700) put uppercase ink 0.1em above the middle of every
+   line box, so caps in buttons, tabs and badges read high. Shifting 0.1em
+   from descent to ascent (same total height) centres the caps; measured with
+   the house-ui optical-center.py check. */
+@font-face {
+  font-family: 'Overpass Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-ext-400-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-ext-400-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  ascent-override: 98.3%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-400-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-400-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  ascent-override: 98.3%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-ext-500-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-ext-500-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  ascent-override: 98.3%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-500-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-500-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  ascent-override: 98.3%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-ext-600-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-ext-600-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  ascent-override: 98.3%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-600-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-600-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  ascent-override: 98.3%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-ext-700-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-ext-700-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  ascent-override: 98.3%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Overpass Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-700-normal.woff2) format('woff2'), url(../../node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-700-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  ascent-override: 98.3%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+
+
 @theme {
-  --color-bg-cream: #14110d; /* warm near-black, slight brown */
-  --color-bg-cream-strong: #1f1b14; /* inset fill for chips/tags/code spans */
-  --color-ink: #e8e0ce; /* warm off-white */
-  --color-ink-muted: #8c8474;
-  --color-accent-red: #ff5460;
-  --color-hairline: #3a342a;
-  --color-hairline-strong: #5a5446;
+  /* revista-derived surfaces (primary names) */
+  --color-surface: #f2f2f2;
+  --color-surface-raised: #f3f4f6;
+  --color-ink: #222125;
+  --color-ink-muted: #4a5565;
+  /* accent: slate-600, not Lovelace */
+  --color-accent: #475569;
+  --color-accent-red: #b33a3a; /* rust - error / destructive */
+  /* text on filled accent/danger fills */
+  --color-on-accent: #ffffff;
+  /* text-only states (not opaque fills) */
+  --color-state-ok: #426a59;
+  --color-state-warn: #765a24;
+  --color-state-off: #6b6b6e;
+  /* opaque tile fills - always white lettering */
+  --color-tile-correct: #4a7c59;
+  --color-tile-present: #8a7038;
+  --color-tile-absent: #71727a;
+  /* rules */
+  --color-hairline: #d9d9db; /* decorative grouping */
+  --color-hairline-strong: #75757a; /* control boundaries */
 
-  /* Semantic status/category inks -- desaturated "rubber stamp" tones,
-     never neon. Gatekeeper's policy surfaces need distinguishable
-     allow/deny/read/write/scope categories, so we keep six hues but
-     flatten them to the same appliance-manual register's correct /
-     present / absent inks, plus two extra muted inks (steel-blue,
-     teal) for the extra categories. */
-  --color-status-ok: #6fab58; /* allow / read / success (correct ink, dark) */
-  --color-status-warn: #d9b96a; /* write / present / pending (present ink, dark) */
-  --color-status-danger: #ff5460; /* deny / destructive (== accent-red) */
-  --color-status-neutral: #8c8474; /* absent / disabled (== ink-muted) */
-  --color-status-info: #7fa8c9; /* scope / secondary category -- muted steel blue */
-  --color-status-info-alt: #6bbfae; /* alt category -- muted teal */
-  --color-status-accent: #b08fc4; /* brand / purge / d1 / keys category -- muted plum */
+  /* compat aliases: old pilot token names resolve to the new primaries */
+  --color-bg-cream: var(--color-surface);
+  --color-bg-cream-strong: var(--color-surface-raised);
+  --color-paper: var(--color-surface);
 
-  /* Backward-compat aliases: the pre-migration "Lovelace" palette's token
-     names are kept so every existing lv- and lovelace- prefixed Tailwind
-     class in the 21 component files resolves to the McMaster-Carr hexes
-     above, instead of silently going undefined (Tailwind v4 drops a
-     utility entirely when its color var is missing -- it does NOT fall
-     back to inherit-and-look-fine, it just renders with no color at all).
-     Do not add new lv- or lovelace- prefixed classNames going forward;
-     use the status- and bg-cream- prefixed names directly instead. */
-  --color-lovelace-950: var(--color-bg-cream);
-  --color-lovelace-900: var(--color-bg-cream);
-  --color-lovelace-800: var(--color-bg-cream-strong);
-  --color-lovelace-700: var(--color-bg-cream-strong);
-  --color-lovelace-600: var(--color-hairline-strong);
-  --color-lv-purple: var(--color-status-accent);
-  --color-lv-purple-dim: var(--color-status-accent);
-  --color-lv-green: var(--color-status-ok);
-  --color-lv-green-bright: var(--color-status-ok);
-  --color-lv-red: var(--color-status-danger);
-  --color-lv-red-bright: var(--color-status-danger);
-  --color-lv-peach: var(--color-status-warn);
-  --color-lv-peach-bright: var(--color-status-warn);
-  --color-lv-blue: var(--color-status-info);
-  --color-lv-blue-bright: var(--color-status-info);
-  --color-lv-cyan: var(--color-status-info-alt);
-  --color-lv-cyan-bright: var(--color-status-info-alt);
+  /* font stacks */
+  --font-sans: "Inconsolata", ui-monospace, monospace;
+  --font-mono: "Inconsolata", ui-monospace, monospace;
+  --font-caps: "Overpass Mono", ui-monospace, monospace;
+}
 
-  --font-mono:
-    "IBM Plex Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
-
-  --radius-*: initial; /* kill all rounding globally */
-
-  /* shadcn CSS variable mapping, remapped onto the ink/paper system */
-  --color-background: var(--color-bg-cream);
-  --color-foreground: var(--color-ink);
-  --color-card: var(--color-bg-cream);
-  --color-card-foreground: var(--color-ink);
-  --color-popover: var(--color-bg-cream-strong);
-  --color-popover-foreground: var(--color-ink);
-  --color-primary: var(--color-ink);
-  --color-primary-foreground: var(--color-bg-cream);
-  --color-secondary: var(--color-bg-cream-strong);
-  --color-secondary-foreground: var(--color-ink);
-  --color-muted: var(--color-bg-cream-strong);
-  --color-muted-foreground: var(--color-ink-muted);
-  --color-accent: var(--color-bg-cream-strong);
-  --color-accent-foreground: var(--color-ink);
-  --color-destructive: var(--color-status-danger);
-  --color-destructive-foreground: #14110d;
-  --color-border: var(--color-hairline);
-  --color-input: var(--color-hairline);
-  --color-ring: var(--color-ink);
-
-  /* Chart colors -- map straight onto the semantic status inks */
-  --color-chart-1: var(--color-status-ok);
-  --color-chart-2: var(--color-status-info);
-  --color-chart-3: var(--color-status-danger);
-  --color-chart-4: var(--color-status-warn);
-  --color-chart-5: var(--color-status-info-alt);
+/* Manual LIGHT always overrides system DARK; AUTO has no data-theme attr.
+   Keep these dark blocks identical (check-tokens.py enforces that). */
+@layer base {
+  :root[data-theme="dark"] {
+    --color-surface: #222125;
+    --color-surface-raised: #2c2b2f;
+    --color-ink: #f5f5f5;
+    --color-ink-muted: #99a1af;
+    --color-accent: #a9b7c9;
+    --color-accent-red: #e56e6e;
+    --color-on-accent: #222125;
+    --color-state-ok: #7db892;
+    --color-state-warn: #d4a84b;
+    --color-state-off: #a0a0a5;
+    --color-tile-correct: #4a7c59;
+    --color-tile-present: #8a7038;
+    --color-tile-absent: #5a5a5f;
+    --color-hairline: #3e3e42;
+    --color-hairline-strong: #8b8b91;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-surface: #222125;
+      --color-surface-raised: #2c2b2f;
+      --color-ink: #f5f5f5;
+      --color-ink-muted: #99a1af;
+      --color-accent: #a9b7c9;
+      --color-accent-red: #e56e6e;
+      --color-on-accent: #222125;
+      --color-state-ok: #7db892;
+      --color-state-warn: #d4a84b;
+      --color-state-off: #a0a0a5;
+      --color-tile-correct: #4a7c59;
+      --color-tile-present: #8a7038;
+      --color-tile-absent: #5a5a5f;
+      --color-hairline: #3e3e42;
+      --color-hairline-strong: #8b8b91;
+    }
+  }
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-
-  html,
-  body {
-    background: var(--color-bg-cream);
+  html, body {
+    background: var(--color-surface);
     color: var(--color-ink);
-    font-family: var(--font-mono);
-    font-size: 14px;
+    font-family: var(--font-sans);
+    font-size: 16px;
     line-height: 1.5;
-    font-variant-ligatures: none;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
-
-  *,
-  *::before,
-  *::after {
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-
-  button,
-  [role="button"],
-  a,
-  select,
-  summary {
-    cursor: pointer;
-  }
-
   a {
-    color: var(--color-ink);
+    color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
   }
-
   hr {
     border: 0;
     border-top: 1px solid var(--color-hairline);
   }
-
-  /* Monospace utility retained for call sites that opted into a
-     separate data font -- now identical to the base font, kept so
-     existing className references stay valid no-ops. */
-  .font-data {
-    font-family: var(--font-mono);
-  }
-
-  /* Respect prefers-reduced-motion -- disable all transitions */
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       animation-duration: 0.001ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
       scroll-behavior: auto !important;
     }
   }
-
-  /* Visible focus indicator everywhere (keyboard nav) */
   :focus-visible {
-    outline: 2px solid var(--color-ink) !important;
-    outline-offset: 1px;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
-
-  /* Min 44px tap target on mobile for any interactive element */
+  /* Interactive targets must remain operable. Prose links are exempt, and
+     so is any element carrying .house-target-exempt (a compact key or tile
+     board): verify its real mobile layout. */
   @media (pointer: coarse) {
-    button,
-    a,
-    input,
-    [role="button"] {
+    button:not(.house-target-exempt),
+    input:not([type="hidden"]), select, textarea, [role="button"], [role="switch"] {
       min-height: 44px;
+    }
+    button:not(.house-target-exempt), [role="button"], [role="switch"] {
       min-width: 44px;
     }
   }
+}
 
-  /* Flat hairline scrollbar -- no rounding, no accent-color hover glow */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+@layer components {
+  button:not(.house-target-exempt), nav, h1, h2, h3, h4, th, label {
+    font-family: var(--font-caps);
   }
-
-  ::-webkit-scrollbar-track {
-    background: var(--color-bg-cream);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-hairline-strong);
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-ink-muted);
-  }
-
-  /* Clickable table row press effect -- kept, it's a flat background
-     flash (no transform/shadow), not an animation tax. */
-  tr.cursor-pointer {
-    transition: background-color 150ms ease-out;
-  }
-  tr.cursor-pointer:active {
-    background-color: var(--color-bg-cream-strong);
-  }
-
-  /* Hide native number input spinners */
-  input[type="number"]::-webkit-inner-spin-button,
-  input[type="number"]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  input[type="number"] {
-    -moz-appearance: textfield;
+  .house-target-exempt {
+    font-family: var(--font-mono);
   }
 }
 
-/* Screen-reader-only utility */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -220,7 +248,447 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip: rect(0,0,0,0);
   white-space: nowrap;
   border: 0;
 }
+
+/* ---------------------------------------------------------------
+   gatekeeper: app-specific layer on the house tokens above.
+   --------------------------------------------------------------- */
+@theme {
+  /* Chart category inks: domain colours for series that need more hues than
+     the house state inks give (purge types, S3 operation classes, Cloudflare
+     services). Text states use --color-state-ok / -warn / --color-accent-red. */
+  --color-cat-blue: #2f5f8a;
+  --color-cat-teal: #2f6f6a;
+  --color-cat-plum: #7a5a8c;
+
+  --radius-*: initial; /* sharp corners: rounded-* utilities resolve to 0 */
+
+  /* shadcn variable mapping, remapped onto the house tokens. shadcn's
+     accent/accent-foreground are not mapped: --color-accent is the house
+     slate (selection, links); hover surfaces use bg-muted. */
+  --color-background: var(--color-surface);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-surface-raised);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: var(--color-surface);
+  --color-secondary: var(--color-surface-raised);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-surface-raised);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-destructive: var(--color-accent-red);
+  --color-destructive-foreground: var(--color-on-accent);
+  --color-border: var(--color-hairline);
+  --color-input: var(--color-hairline-strong);
+  --color-ring: var(--color-accent);
+
+  /* Chart series map onto the semantic inks */
+  --color-chart-1: var(--color-state-ok);
+  --color-chart-2: var(--color-cat-blue);
+  --color-chart-3: var(--color-accent-red);
+  --color-chart-4: var(--color-state-warn);
+  --color-chart-5: var(--color-cat-teal);
+}
+
+@layer base {
+  :root[data-theme="dark"] {
+    --color-cat-blue: #7fa8c9;
+    --color-cat-teal: #6bbfae;
+    --color-cat-plum: #b08fc4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-cat-blue: #7fa8c9;
+      --color-cat-teal: #6bbfae;
+      --color-cat-plum: #b08fc4;
+    }
+  }
+
+  * {
+    border-color: var(--color-border);
+    box-shadow: none !important;
+  }
+
+  html, body {
+    font-variant-ligatures: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button, [role="button"], a, select, summary {
+    cursor: pointer;
+  }
+
+  /* Data font utility kept for existing call sites: Inconsolata, same as body. */
+  .font-data {
+    font-family: var(--font-mono);
+  }
+
+  /* Flat hairline scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--color-surface); }
+  ::-webkit-scrollbar-thumb { background: var(--color-hairline-strong); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-ink-muted); }
+
+  /* Clickable table row press: a flat background flash, not an animation tax. */
+  tr.cursor-pointer { transition: background-color 150ms ease-out; }
+  tr.cursor-pointer:active { background-color: var(--color-surface-raised); }
+
+  /* Hide native number input spinners */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] { -moz-appearance: textfield; }
+}
+
+/* house:begin v5 - vendored by the house CLI; never edit here, run `house sync` */
+/* In the components layer so Tailwind utilities (mb-3, gap-2...) on the
+   same element still win; unlayered app CSS also wins over these. */
+@layer components {
+  /* Reserve the scrollbar's width on every page: without it the centred
+     .house-page moves half a classic scrollbar (7.5px, Windows Chrome)
+     whenever a route switch shows or hides the scrollbar.
+     `house check` live-scrollbar-gutter enforces it. */
+  html {
+    scrollbar-gutter: stable;
+  }
+  .house-page {
+    max-width: 1536px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 32px 32px;
+  }
+  @media (min-width: 768px) {
+    .house-page {
+      padding: 24px 64px 32px;
+    }
+  }
+  .house-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 30px;
+  }
+  .house-home {
+    display: flex;
+    align-items: baseline; /* app name and tagline share a baseline */
+    gap: 12px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  /* Modifier for apps whose mark is an SVG wordmark: its baseline sits at
+     y=46/64, so centre the whole group instead. */
+  .house-home-svg {
+    align-items: center;
+  }
+  /* SVG wordmarks only: the wordmark baseline at y=46/64 of a 28px mark is
+     1px below where a centred 15px Inconsolata line puts its baseline. Nudge
+     the tagline onto it (measured, 2026-11-08). */
+  .house-home-svg .house-tagline {
+    transform: translateY(1px);
+  }
+  .house-app {
+    font-family: var(--font-caps);
+    font-weight: 700;
+    font-size: 18px;
+    text-transform: uppercase; /* matches revista's uppercase titles */
+    letter-spacing: 0.06em;
+    line-height: 22px;
+  }
+  .house-tagline {
+    font-size: 15px;
+    color: var(--color-ink-muted);
+  }
+  .house-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .house-meta {
+    font-size: 15px;
+    color: var(--color-ink-muted);
+  }
+  .house-icon-btn {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .house-icon-btn:hover {
+    color: var(--color-accent);
+  }
+  .house-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin: 28px 0 32px;
+    font-family: var(--font-caps);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .house-nav a {
+    color: var(--color-ink-muted);
+    text-decoration: none;
+  }
+  .house-nav a:hover {
+    color: var(--color-ink);
+  }
+  .house-nav a[aria-current="page"] {
+    color: var(--color-ink);
+  }
+  .house-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .house-footer {
+    margin-top: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center; /* ea mark is a box, not text */
+    gap: 8px 24px;
+  }
+  .house-copy {
+    display: inline-flex;
+    color: var(--color-ink-muted);
+  }
+  /* The ea monogram (erfianugrah.com's mark) as a quiet signature: 16px tall,
+     muted, masked so it follows the theme colour. */
+  .house-ea {
+    display: block;
+    width: 19px;
+    height: 16px;
+    background: currentColor;
+    -webkit-mask: url("/ea-mark.svg") center / contain no-repeat;
+    mask: url("/ea-mark.svg") center / contain no-repeat;
+  }
+  .house-note {
+    font-size: 14px;
+    color: var(--color-ink-muted);
+  }
+  @media (max-width: 640px) {
+    .house-tagline,
+    .house-meta {
+      display: none;
+    }
+  }
+
+  /* revista post title: Overpass Mono bold uppercase, slate metadata below. */
+  .house-title {
+    font-family: var(--font-caps);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  .house-byline {
+    font-size: 16px;
+    color: var(--color-ink-muted);
+    margin-top: 6px;
+  }
+  /* revista /cv section heading: slate bar on the left. */
+  .house-section {
+    font-family: var(--font-caps);
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-left: 4px solid var(--color-accent);
+    padding-left: 10px;
+    line-height: 1.3;
+  }
+  /* revista /cv small label (KEY ACHIEVEMENTS). */
+  .house-label {
+    font-family: var(--font-caps);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-ink-muted);
+  }
+  .house-device-title {
+    font-family: var(--font-caps);
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .house-header + .house-main {
+    margin-top: 40px;
+  }
+
+  /* Underline that grows from the middle on hover/focus and stays full under
+     the current item.  One rule for nav links and section tabs.
+     App-specific selectors (.inst-tabs a, .inst-tabs button) are kept in the
+     app's own stylesheet - only the house classes are here. */
+  .house-nav a,
+  .house-tab {
+    position: relative;
+    text-decoration: none;
+    border-bottom: 0;
+  }
+  .house-nav a::after,
+  .house-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 220ms cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  .house-nav a:hover::after,
+  .house-nav a:focus-visible::after,
+  .house-nav a[aria-current="page"]::after,
+  .house-tab:hover::after,
+  .house-tab:focus-visible::after,
+  .house-tab[aria-pressed="true"]::after {
+    transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .house-nav a::after,
+    .house-tab::after {
+      transition: none;
+    }
+  }
+  .house-tab {
+    padding: 3px 0;
+    margin-right: 20px;
+    font-family: var(--font-caps);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+    background: transparent;
+  }
+  .house-tab:hover,
+  .house-tab[aria-pressed="true"] {
+    color: var(--color-ink);
+  }
+  /* Nav links carry no bottom padding (keeps the label centred in its box);
+     the line hangs below the box instead. */
+  .house-nav a::after {
+    bottom: -6px;
+  }
+  /* Notice: one sentence on a 4px bar, no tint. Tone sets the bar colour. */
+  .house-notice {
+    margin: 0;
+    padding: 2px 0 2px 12px;
+    border-left: 4px solid var(--color-accent);
+    font-size: 15px;
+  }
+  .house-notice-ok {
+    border-left-color: var(--color-state-ok);
+  }
+  .house-notice-warn {
+    border-left-color: var(--color-state-warn);
+  }
+  .house-notice-err {
+    border-left-color: var(--color-accent-red);
+  }
+  /* Back link above a workspace: always top-left, arrow + section name. */
+  .house-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-caps);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+    text-decoration: none; /* often an <a>: no global link underline */
+  }
+  .house-back > span {
+    font-size: 18px;
+    line-height: 1;
+  }
+  .house-back:hover {
+    color: var(--color-accent);
+  }
+  /* Disclosure: caps summary with a rotating chevron, content flush left. */
+  .house-disclosure > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-caps);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+  }
+  .house-disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+  .house-disclosure > summary::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 150ms ease;
+  }
+  .house-disclosure[open] > summary::before {
+    transform: rotate(45deg);
+  }
+  .house-disclosure > summary:hover {
+    color: var(--color-ink);
+  }
+  /* Buttons reset text-transform/font in preflight; a title button keeps the
+     title's caps face. */
+  .house-device-title button {
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+  }
+
+  /* Theme toggle animation, verbatim from revista-3: circle radius and rays
+     transition over 300ms; rays hidden (scaled to 0.3) in light. */
+  .house-theme svg,
+  .house-theme-core,
+  .house-theme-rays {
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .house-theme-rays {
+    opacity: 0;
+    transform: scale(0.3);
+    transform-origin: center;
+  }
+  .house-theme[data-theme-state="dark"] .house-theme-rays {
+    opacity: 1;
+    transform: scale(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .house-theme svg,
+    .house-theme-core,
+    .house-theme-rays {
+      transition: none;
+    }
+  }
+}
+/* house:end */

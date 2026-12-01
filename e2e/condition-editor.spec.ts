@@ -211,7 +211,7 @@ test.describe('Condition Editor', () => {
 
 		// The condition row has a trash icon button -- find the one inside the condition area
 		// It's the ghost button with a Trash2 icon next to the condition selectors
-		const trashBtn = page.locator('.hover\\:text-lv-red').last();
+		const trashBtn = page.locator('.hover\\:text-accent-red').last();
 		await trashBtn.click();
 
 		await expect(page.locator('text=No conditions')).toBeVisible();

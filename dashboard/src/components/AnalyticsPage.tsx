@@ -366,7 +366,7 @@ export function AnalyticsPage() {
 							onClick={() => setTab('all')}
 							className={cn(
 								'px-3 py-1 text-xs font-data transition-colors',
-								tab === 'all' ? 'bg-lv-purple/20 text-lv-purple' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+								tab === 'all' ? 'bg-muted text-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 							)}
 						>
 							All ({totalCount})
@@ -377,7 +377,7 @@ export function AnalyticsPage() {
 								onClick={() => setTab(source)}
 								className={cn(
 									'px-3 py-1 text-xs font-data transition-colors border-l border-border',
-									tab === source ? 'bg-lv-purple/20 text-lv-purple' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+									tab === source ? 'bg-muted text-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 								)}
 							>
 								{sourceLabel(source)} ({count})
@@ -393,7 +393,7 @@ export function AnalyticsPage() {
 								onClick={() => setStatusFilter(s)}
 								className={cn(
 									'px-3 py-1 text-xs font-data transition-colors',
-									statusFilter === s ? 'bg-lv-purple/20 text-lv-purple' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+									statusFilter === s ? 'bg-muted text-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 									s !== 'all' && 'border-l border-border',
 								)}
 							>
@@ -419,7 +419,7 @@ export function AnalyticsPage() {
 									className={cn(
 										'px-3 py-1 text-xs font-data transition-colors',
 										supabaseQuickFilter === value
-											? 'bg-lv-green/20 text-lv-green'
+											? 'bg-transparent text-state-ok'
 											: 'text-muted-foreground hover:text-foreground hover:bg-muted',
 										idx > 0 && 'border-l border-border',
 									)}
@@ -454,7 +454,7 @@ export function AnalyticsPage() {
 									onClick={() => setLimit(opt)}
 									className={cn(
 										'px-3 py-1 text-xs font-data transition-colors',
-										limit === opt ? 'bg-lv-purple/20 text-lv-purple' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
+										limit === opt ? 'bg-muted text-accent' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
 										opt !== LIMIT_OPTIONS[0] && 'border-l border-border',
 									)}
 								>
@@ -465,7 +465,7 @@ export function AnalyticsPage() {
 						<button
 							onClick={() => fetchData(limit)}
 							disabled={loading}
-							className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
+							className="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-50"
 						>
 							<RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
 							Refresh
@@ -492,7 +492,7 @@ export function AnalyticsPage() {
 				</div>
 
 				{/* ── Error ──────────────────────────────────────────────── */}
-				{error && <div className="rounded-lg border border-lv-red/30 bg-lv-red/10 px-4 py-3 text-sm text-lv-red">{error}</div>}
+				{error && <div className="rounded-lg border border-accent-red bg-transparent px-4 py-3 text-sm text-accent-red">{error}</div>}
 
 				{/* ── Loading ────────────────────────────────────────────── */}
 				{loading && <EventsTableSkeleton />}
@@ -578,12 +578,12 @@ export function AnalyticsPage() {
 											<>
 												<TableRow
 													key={rowKey}
-													className={cn('cursor-pointer select-none', hasFollowers && isFlightExpanded && 'bg-lv-blue/[0.03]')}
+													className={cn('cursor-pointer select-none', hasFollowers && isFlightExpanded && 'bg-muted')}
 													onClick={() => toggleExpanded(rowKey)}
 												>
 													<TableCell className="w-6 px-2 relative">
 														{/* Vertical tree trunk extending to followers when expanded */}
-														{hasFollowers && isFlightExpanded && <span className="absolute left-3 top-1/2 bottom-0 w-px bg-lv-blue/25" />}
+														{hasFollowers && isFlightExpanded && <span className="absolute left-3 top-1/2 bottom-0 w-px bg-muted" />}
 														<ChevronRight
 															className={cn(
 																'h-3.5 w-3.5 text-muted-foreground transition-transform duration-150',
@@ -615,7 +615,7 @@ export function AnalyticsPage() {
 																</code>
 																{ev.purge_target && (
 																	<WithTooltip tip={ev.purge_target}>
-																		<code className={cn(T.tableCellMono, 'truncate max-w-[200px] text-lv-cyan/80')}>{ev.purge_target}</code>
+																		<code className={cn(T.tableCellMono, 'truncate max-w-[200px] text-accent')}>{ev.purge_target}</code>
 																	</WithTooltip>
 																)}
 																{hasFollowers ? (
@@ -623,7 +623,7 @@ export function AnalyticsPage() {
 																		tip={`${group.followers.length} identical request(s) were deduplicated against this leader — only 1 upstream call was made`}
 																	>
 																		<Badge
-																			className="bg-lv-blue/20 text-lv-blue border-lv-blue/30 shrink-0 cursor-pointer hover:bg-lv-blue/30"
+																			className="bg-muted text-accent border-accent shrink-0 cursor-pointer hover:bg-muted"
 																			onClick={(e: React.MouseEvent) => {
 																				e.stopPropagation();
 																				toggleExpanded(flightKey);
@@ -634,21 +634,21 @@ export function AnalyticsPage() {
 																	</WithTooltip>
 																) : ev.collapsed ? (
 																	<WithTooltip tip={COLLAPSED_TOOLTIPS[ev.collapsed] ?? ev.collapsed}>
-																		<Badge className="bg-lv-blue/20 text-lv-blue border-lv-blue/30 shrink-0">{ev.collapsed}</Badge>
+																		<Badge className="bg-muted text-accent border-accent shrink-0">{ev.collapsed}</Badge>
 																	</WithTooltip>
 																) : null}
 															</div>
 														) : isCfProxySource(ev.source) ? (
 															<div className="flex items-center gap-2 min-w-0">
 																<WithTooltip tip={`${ev.cf_service}:${ev.cf_action?.split(':')[1] ?? ev.cf_action}`}>
-																	<Badge className="bg-lv-peach/20 text-lv-peach border-lv-peach/30 shrink-0">{ev.cf_action}</Badge>
+																	<Badge className="bg-transparent text-state-warn border-state-warn shrink-0">{ev.cf_action}</Badge>
 																</WithTooltip>
 																<code className={cn(T.tableCellMono, 'shrink-0')} title={ev.cf_account_id}>
 																	{truncateId(ev.cf_account_id ?? '', 8)}
 																</code>
 																{ev.cf_resource_id && (
 																	<WithTooltip tip={`Resource: ${ev.cf_resource_id}`}>
-																		<code className={cn(T.tableCellMono, 'truncate max-w-[200px] text-lv-cyan/80')}>
+																		<code className={cn(T.tableCellMono, 'truncate max-w-[200px] text-accent')}>
 																			{truncateId(ev.cf_resource_id, 16)}
 																		</code>
 																	</WithTooltip>
@@ -657,11 +657,11 @@ export function AnalyticsPage() {
 														) : ev.source === 'supabase' ? (
 															<div className="flex items-center gap-2 min-w-0">
 																<WithTooltip tip={`Supabase action: ${ev.sb_action}`}>
-																	<Badge className="bg-lv-green/20 text-lv-green border-lv-green/30 shrink-0">{ev.sb_category}</Badge>
+																	<Badge className="bg-transparent text-state-ok border-state-ok shrink-0">{ev.sb_category}</Badge>
 																</WithTooltip>
 																{ev.sb_project_ref && (
 																	<WithTooltip tip={`Project: ${ev.sb_project_ref}`}>
-																		<code className={cn(T.tableCellMono, 'shrink-0 text-lv-cyan/80')}>{ev.sb_project_ref}</code>
+																		<code className={cn(T.tableCellMono, 'shrink-0 text-accent')}>{ev.sb_project_ref}</code>
 																	</WithTooltip>
 																)}
 																<span className={cn(T.tableCellMono, 'text-muted-foreground/70 truncate max-w-[160px]')}>
@@ -674,10 +674,10 @@ export function AnalyticsPage() {
 																	<Badge
 																		className={cn(
 																			ev.mbr_outcome === 'denied' || ev.mbr_outcome === 'failed'
-																				? 'bg-lv-red-bright/20 text-lv-red-bright border-lv-red-bright/30'
+																				? 'bg-transparent text-accent-red border-accent-red'
 																				: ev.mbr_outcome === 'blocked'
-																					? 'bg-lv-peach/20 text-lv-peach border-lv-peach/30'
-																					: 'bg-lv-blue/20 text-lv-blue border-lv-blue/30',
+																					? 'bg-transparent text-state-warn border-state-warn'
+																					: 'bg-muted text-accent border-accent',
 																			'shrink-0',
 																		)}
 																	>
@@ -689,7 +689,7 @@ export function AnalyticsPage() {
 																</code>
 																{ev.mbr_target_email && (
 																	<WithTooltip tip={`Target: ${ev.mbr_target_email}`}>
-																		<code className={cn(T.tableCellMono, 'truncate max-w-[180px] text-lv-cyan/80')}>
+																		<code className={cn(T.tableCellMono, 'truncate max-w-[180px] text-accent')}>
 																			{ev.mbr_target_email}
 																		</code>
 																	</WithTooltip>
@@ -703,14 +703,14 @@ export function AnalyticsPage() {
 														) : ev.source === 'dns' ? (
 															<div className="flex items-center gap-2 min-w-0">
 																<WithTooltip tip={`DNS action: ${ev.dns_action}`}>
-																	<Badge className="bg-lv-green/20 text-lv-green border-lv-green/30 shrink-0">{ev.dns_action}</Badge>
+																	<Badge className="bg-transparent text-state-ok border-state-ok shrink-0">{ev.dns_action}</Badge>
 																</WithTooltip>
 																<code className={cn(T.tableCellMono, 'shrink-0')} title={ev.zone_id}>
 																	{truncateId(ev.zone_id ?? '', 8)}
 																</code>
 																{ev.dns_name && (
 																	<WithTooltip tip={`${ev.dns_name}${ev.dns_type ? ` (${ev.dns_type})` : ''}`}>
-																		<code className={cn(T.tableCellMono, 'truncate max-w-[200px] text-lv-cyan/80')}>
+																		<code className={cn(T.tableCellMono, 'truncate max-w-[200px] text-accent')}>
 																			{ev.dns_name}
 																			{ev.dns_type ? ` ${ev.dns_type}` : ''}
 																		</code>
@@ -720,7 +720,7 @@ export function AnalyticsPage() {
 														) : (
 															<div className="flex items-center gap-2 min-w-0">
 																<WithTooltip tip={`S3 operation: ${ev.operation}`}>
-																	<Badge className="bg-lv-green/20 text-lv-green border-lv-green/30 shrink-0">{ev.operation}</Badge>
+																	<Badge className="bg-transparent text-state-ok border-state-ok shrink-0">{ev.operation}</Badge>
 																</WithTooltip>
 																{ev.bucket && (
 																	<code className={cn(T.tableCellMono, 'truncate max-w-[200px]')}>
@@ -746,16 +746,16 @@ export function AnalyticsPage() {
 															<>
 																<TableRow
 																	key={fKey}
-																	className="cursor-pointer select-none bg-lv-blue/5 hover:bg-lv-blue/10"
+																	className="cursor-pointer select-none bg-muted hover:bg-muted"
 																	onClick={() => toggleExpanded(fKey)}
 																>
 																	<TableCell className="w-6 px-2 relative">
 																		{/* Tree connector line */}
 																		<span
-																			className="absolute left-3 top-0 bottom-0 w-px bg-lv-blue/25"
+																			className="absolute left-3 top-0 bottom-0 w-px bg-muted"
 																			style={isLast ? { bottom: '50%' } : undefined}
 																		/>
-																		<span className="absolute left-3 top-1/2 w-2.5 h-px bg-lv-blue/25" />
+																		<span className="absolute left-3 top-1/2 w-2.5 h-px bg-muted" />
 																		<ChevronRight
 																			className={cn(
 																				'h-3.5 w-3.5 text-muted-foreground/50 transition-transform duration-150 ml-3',
@@ -768,7 +768,7 @@ export function AnalyticsPage() {
 																	</TableCell>
 																	<TableCell>
 																		<WithTooltip tip={COLLAPSED_TOOLTIPS[follower.collapsed ?? ''] ?? 'Deduplicated request'}>
-																			<Badge className="bg-lv-blue/10 text-lv-blue/70 border-lv-blue/20 gap-1 text-[10px]">
+																			<Badge className="bg-muted text-accent border-accent gap-1 text-[10px]">
 																				{follower.collapsed ?? 'collapsed'}
 																			</Badge>
 																		</WithTooltip>

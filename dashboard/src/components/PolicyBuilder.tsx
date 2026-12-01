@@ -700,8 +700,8 @@ function renderActionsWithCategories(
 						className={cn(
 							'rounded border px-2 py-0.5 text-[11px] font-data transition-colors',
 							active
-								? 'border-lv-purple/50 bg-lv-purple/20 text-lv-purple'
-								: 'border-border text-muted-foreground hover:border-lv-purple/30 hover:text-foreground',
+								? 'border-accent bg-muted text-accent'
+								: 'border-border text-muted-foreground hover:border-accent hover:text-foreground',
 							hasWildcard && 'opacity-50 cursor-not-allowed',
 						)}
 					>
@@ -710,7 +710,7 @@ function renderActionsWithCategories(
 				</TooltipTrigger>
 				<TooltipContent side="top">
 					<p className="text-xs">
-						<code className="text-lv-cyan">{a.value}</code> — {a.description}
+						<code className="text-accent">{a.value}</code> — {a.description}
 					</p>
 				</TooltipContent>
 			</Tooltip>,
@@ -796,16 +796,16 @@ function StatementEditor({
 					<SelectTrigger
 						className={cn(
 							'w-[90px] h-6 text-[10px] font-semibold border',
-							statement.effect === 'deny' ? 'bg-lv-red/20 text-lv-red border-lv-red/30' : 'bg-lv-green/20 text-lv-green border-lv-green/30',
+							statement.effect === 'deny' ? 'bg-transparent text-accent-red border-accent-red' : 'bg-transparent text-state-ok border-state-ok',
 						)}
 					>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="allow" className="text-xs text-lv-green">
+						<SelectItem value="allow" className="text-xs text-state-ok">
 							ALLOW
 						</SelectItem>
-						<SelectItem value="deny" className="text-xs text-lv-red">
+						<SelectItem value="deny" className="text-xs text-accent-red">
 							DENY
 						</SelectItem>
 					</SelectContent>
@@ -815,7 +815,7 @@ function StatementEditor({
 						type="button"
 						variant="ghost"
 						size="icon"
-						className="ml-auto h-7 w-7 text-muted-foreground hover:text-lv-red"
+						className="ml-auto h-7 w-7 text-muted-foreground hover:text-accent-red"
 						onClick={onRemove}
 					>
 						<Trash2 className="h-3.5 w-3.5" />
@@ -844,7 +844,7 @@ function StatementEditor({
 									return (
 										<div
 											key={group.prefix}
-											className={cn('rounded-md border', hasAny ? 'border-lv-purple/30 bg-lv-purple/5' : 'border-border')}
+											className={cn('rounded-md border', hasAny ? 'border-accent bg-muted' : 'border-border')}
 										>
 											{/* Group header row — always visible */}
 											<div className="flex items-center gap-1.5 px-2 py-1">
@@ -864,8 +864,8 @@ function StatementEditor({
 															className={cn(
 																'rounded border px-2 py-0.5 text-[11px] font-data transition-colors',
 																hasWildcard
-																	? 'border-lv-purple/50 bg-lv-purple/20 text-lv-purple'
-																	: 'border-border text-muted-foreground hover:border-lv-purple/30 hover:text-foreground',
+																	? 'border-accent bg-muted text-accent'
+																	: 'border-border text-muted-foreground hover:border-accent hover:text-foreground',
 															)}
 														>
 															{group.prefix}:*
@@ -873,13 +873,13 @@ function StatementEditor({
 													</TooltipTrigger>
 													<TooltipContent side="top">
 														<p className="text-xs">
-															<code className="text-lv-cyan">{groupWildcard}</code> — {group.actions[0].description}
+															<code className="text-accent">{groupWildcard}</code> — {group.actions[0].description}
 														</p>
 														<p className="text-[10px] text-muted-foreground mt-0.5">Resource: {group.resource}</p>
 													</TooltipContent>
 												</Tooltip>
 												{!hasWildcard && groupActionCount > 0 && (
-													<span className="text-[10px] text-lv-purple font-data">{groupActionCount} selected</span>
+													<span className="text-[10px] text-accent font-data">{groupActionCount} selected</span>
 												)}
 												<span className="ml-auto text-[10px] text-muted-foreground/50 font-data">{group.description}</span>
 											</div>
@@ -900,8 +900,8 @@ function StatementEditor({
 																				className={cn(
 																					'rounded border px-2 py-0.5 text-[11px] font-data transition-colors',
 																					active
-																						? 'border-lv-purple/50 bg-lv-purple/20 text-lv-purple'
-																						: 'border-border text-muted-foreground hover:border-lv-purple/30 hover:text-foreground',
+																						? 'border-accent bg-muted text-accent'
+																						: 'border-border text-muted-foreground hover:border-accent hover:text-foreground',
 																					hasWildcard && 'opacity-50 cursor-not-allowed',
 																				)}
 																			>
@@ -910,7 +910,7 @@ function StatementEditor({
 																		</TooltipTrigger>
 																		<TooltipContent side="top">
 																			<p className="text-xs">
-																				<code className="text-lv-cyan">{a.value}</code> — {a.description}
+																				<code className="text-accent">{a.value}</code> — {a.description}
 																			</p>
 																		</TooltipContent>
 																	</Tooltip>
@@ -949,19 +949,19 @@ function StatementEditor({
 						<p className={cn(T.muted, 'italic')}>
 							{tokenScopeType === 'supabase' ? (
 								<>
-									<code className="text-lv-cyan">project:&lt;ref&gt;</code> for a specific project,{' '}
-									<code className="text-lv-cyan">supabase:account</code> for account-level actions (orgs, projects list),{' '}
-									<code className="text-lv-cyan">project:*</code> to allow across all projects.
+									<code className="text-accent">project:&lt;ref&gt;</code> for a specific project,{' '}
+									<code className="text-accent">supabase:account</code> for account-level actions (orgs, projects list),{' '}
+									<code className="text-accent">project:*</code> to allow across all projects.
 								</>
 							) : tokenScopeType === 'supabase_metrics' ? (
 								<>
-									<code className="text-lv-cyan">project:&lt;ref&gt;</code> — one project ref per statement.
+									<code className="text-accent">project:&lt;ref&gt;</code> — one project ref per statement.
 								</>
 							) : (
 								<>
-									<code className="text-lv-cyan">zone:id</code> for zones, <code className="text-lv-cyan">account:id</code> for
-									account-level, <code className="text-lv-cyan">account:id/d1/db-id</code> for instance-scoped. Bare{' '}
-									<code className="text-lv-cyan">*</code> is not allowed.
+									<code className="text-accent">zone:id</code> for zones, <code className="text-accent">account:id</code> for
+									account-level, <code className="text-accent">account:id/d1/db-id</code> for instance-scoped. Bare{' '}
+									<code className="text-accent">*</code> is not allowed.
 								</>
 							)}
 						</p>

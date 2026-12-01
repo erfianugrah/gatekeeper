@@ -1,5 +1,7 @@
 ---
 // Splash page - shown briefly before redirecting to /dashboard/
+import "../styles/globals.css";
+import HouseHead from "../layouts/HouseHead.astro";
 ---
 
 <!doctype html>
@@ -8,19 +10,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gatekeeper</title>
-    <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <HouseHead />
     <style>
-      @import "@fontsource/ibm-plex-mono/400.css";
-      @import "@fontsource/ibm-plex-mono/600.css";
-      @import "@fontsource/ibm-plex-mono/700.css";
-
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
       body {
-        background-color: #14110d;
-        color: #e8e0ce;
-        font-family: "IBM Plex Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -33,7 +30,7 @@
         flex-direction: column;
         align-items: center;
         gap: 2rem;
-        border: 1px solid #3a342a;
+        border: 1px solid var(--color-hairline);
         padding: 3rem 4rem;
       }
 
@@ -42,8 +39,8 @@
         width: 56px;
         height: 56px;
       }
-      .shield path { stroke: #b08fc4; }
-      .shield circle, .shield rect { fill: #b08fc4; }
+      .shield path { stroke: var(--color-ink); }
+      .shield circle, .shield rect { fill: var(--color-accent); }
 
       /* Title */
       .title {
@@ -51,30 +48,31 @@
         font-weight: 700;
         letter-spacing: 0.2em;
         text-transform: uppercase;
-        color: #e8e0ce;
+        font-family: var(--font-caps);
+        color: var(--color-ink);
       }
 
       /* Progress bar -- functional timer for the redirect, not decoration */
       .progress-track {
         width: 160px;
         height: 2px;
-        background: #3a342a;
+        background: var(--color-hairline);
         overflow: hidden;
       }
       .progress-fill {
         height: 100%;
         width: 0%;
-        background: #b08fc4;
+        background: var(--color-accent);
         animation: fill 1.2s linear 0.3s forwards;
       }
 
       /* Subtitle / link */
       .subtitle {
         font-size: 0.75rem;
-        color: #8c8474;
+        color: var(--color-ink-muted);
       }
       .subtitle a {
-        color: #e8e0ce;
+        color: var(--color-ink);
         text-decoration: underline;
         text-underline-offset: 2px;
       }

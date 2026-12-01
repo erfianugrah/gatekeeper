@@ -60,7 +60,7 @@ export function TablePagination({
 					className={cn(
 						T.muted,
 						'bg-transparent border border-border rounded px-1.5 py-0.5 cursor-pointer',
-						'hover:border-muted-foreground/40 focus:outline-none focus:border-lv-purple/50',
+						'hover:border-muted-foreground/40 focus:outline-none focus:border-accent',
 					)}
 				>
 					{pageSizeOptions.map((opt) => (
@@ -95,7 +95,7 @@ export function TablePagination({
 								variant={p === page ? 'outline' : 'ghost'}
 								size="icon-sm"
 								onClick={() => onPageChange(p)}
-								className={cn('text-xs font-data tabular-nums min-w-[1.75rem]', p === page && 'border-lv-purple/50 text-lv-purple')}
+								className={cn('text-xs font-data tabular-nums min-w-[1.75rem]', p === page && 'border-accent text-accent')}
 							>
 								{p}
 							</Button>
