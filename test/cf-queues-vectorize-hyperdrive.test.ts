@@ -816,6 +816,55 @@ describe('Hyperdrive proxy — policy enforcement', () => {
 		expect(disable.status).toBe(200);
 	});
 
+	it('400 when a bind body lacks a boolean enabled or a string certificate id', async () => {
+		// A missing condition field is skipped by deny statements, so a body that leaves either field
+		// unset (or typed so the context builder drops it) would get past a deny-enable or
+		// certificate-pinned policy. Reject before authorizing.
+		const keyId = await createAccountKey(wildcardPolicy('hyperdrive'));
+		const bodies = [
+			{ enabled: 'true', mtls_certificate_id: 'cert-1' },
+			{ mtls_certificate_id: 'cert-1' },
+			{ enabled: true },
+			{ enabled: true, mtls_certificate_id: '' },
+			{ enabled: true, mtls_certificate_id: 42 },
+			{ enabled: true, mtls_certificate_id: 'cert-1', extra: 1 },
+			[{ enabled: true, mtls_certificate_id: 'cert-1' }],
+		];
+		for (const body of bodies) {
+			const res = await SELF.fetch(`http://localhost/cf/accounts/${ACCOUNT_ID}/hyperdrive/mtls/bind`, {
+				method: 'POST',
+				headers: { Authorization: `Bearer ${keyId}`, 'Content-Type': 'application/json' },
+				body: JSON.stringify(body),
+			});
+			expect(res.status, JSON.stringify(body)).toBe(400);
+		}
+	});
+
+	it('forwards the authorized values, not a duplicate key from the raw body', async () => {
+		const keyId = await createAccountKey(scopedPolicy('hyperdrive', 'hyperdrive.mtls_certificate_id', 'cert-2', ['hyperdrive:bind_mtls']));
+		let forwarded = '';
+		fetchMock
+			.get(UPSTREAM_HOST)
+			.intercept({ method: 'POST', path: `${CF_API}/hyperdrive/mtls/bind` })
+			.reply((opts) => {
+				forwarded = String(opts.body);
+				return {
+					statusCode: 200,
+					data: '{"success":true,"errors":[],"messages":[],"result":{}}',
+					responseOptions: { headers: { 'Content-Type': 'application/json' } },
+				};
+			});
+
+		const res = await SELF.fetch(`http://localhost/cf/accounts/${ACCOUNT_ID}/hyperdrive/mtls/bind`, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${keyId}`, 'Content-Type': 'application/json' },
+			body: '{"enabled":true,"mtls_certificate_id":"cert-1","mtls_certificate_id":"cert-2"}',
+		});
+		expect(res.status).toBe(200);
+		expect(JSON.parse(forwarded)).toEqual({ enabled: true, mtls_certificate_id: 'cert-2' });
+		expect(forwarded).not.toContain('cert-1');
+	});
+
 	it('400 on an invalid JSON bind body', async () => {
 		const keyId = await createAccountKey(wildcardPolicy('hyperdrive'));
 

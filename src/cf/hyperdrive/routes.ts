@@ -146,17 +146,29 @@ hyperdriveRoutes.post('/mtls/bind', async (c) => {
 		} catch {
 			return cfJsonError(400, 'Invalid JSON body');
 		}
+		// Both fields are policy conditions, and a deny statement skips a missing field: a body that
+		// omitted or mistyped one would get past a deny-enable or certificate-pinned policy. So both are
+		// required with exact types, nothing else is accepted, and the upstream gets a body rebuilt from
+		// the authorized values - never the raw text, where a duplicate key could carry another value.
 		if (body === null || typeof body !== 'object' || Array.isArray(body)) {
 			return cfJsonError(400, 'Body must be a JSON object');
 		}
+		const { enabled, mtls_certificate_id } = body;
+		if (typeof enabled !== 'boolean' || typeof mtls_certificate_id !== 'string' || mtls_certificate_id === '') {
+			return cfJsonError(400, 'Body needs enabled (boolean) and mtls_certificate_id (non-empty string)');
+		}
+		if (Object.keys(body).some((k) => k !== 'enabled' && k !== 'mtls_certificate_id')) {
+			return cfJsonError(400, 'Body accepts only enabled and mtls_certificate_id');
+		}
+		const authorized = { enabled, mtls_certificate_id };
 		return handleCfServiceRequest(
 			c,
 			SVC,
 			'hyperdrive:bind_mtls',
-			[hyperdriveBindMtlsContext(accountId, body, rf)],
+			[hyperdriveBindMtlsContext(accountId, authorized, rf)],
 			`/accounts/${accountId}/hyperdrive/mtls/bind`,
 			'POST',
-			bodyText,
+			JSON.stringify(authorized),
 			'application/json',
 		);
 	} catch (e: any) {
