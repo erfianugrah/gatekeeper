@@ -750,6 +750,83 @@ describe('Hyperdrive proxy — policy enforcement', () => {
 		expect(res.status).toBe(200);
 	});
 
+	// --- mTLS certificate bind (POST /hyperdrive/mtls/bind) ---
+
+	it('403 when the policy lacks hyperdrive:bind_mtls', async () => {
+		const keyId = await createAccountKey(readOnlyPolicy('hyperdrive', ['hyperdrive:create', 'hyperdrive:update']));
+
+		const res = await SELF.fetch(`http://localhost/cf/accounts/${ACCOUNT_ID}/hyperdrive/mtls/bind`, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${keyId}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify({ enabled: true, mtls_certificate_id: 'cert-1' }),
+		});
+		expect(res.status).toBe(403);
+	});
+
+	it('allows bind when a certificate-scoped policy matches', async () => {
+		const keyId = await createAccountKey(scopedPolicy('hyperdrive', 'hyperdrive.mtls_certificate_id', 'cert-1', ['hyperdrive:bind_mtls']));
+		mockUpstream('POST', `${CF_API}/hyperdrive/mtls/bind`);
+
+		const res = await SELF.fetch(`http://localhost/cf/accounts/${ACCOUNT_ID}/hyperdrive/mtls/bind`, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${keyId}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify({ enabled: true, mtls_certificate_id: 'cert-1' }),
+		});
+		expect(res.status).toBe(200);
+	});
+
+	it('403 when a certificate-scoped policy names another certificate', async () => {
+		const keyId = await createAccountKey(scopedPolicy('hyperdrive', 'hyperdrive.mtls_certificate_id', 'cert-1', ['hyperdrive:bind_mtls']));
+
+		const res = await SELF.fetch(`http://localhost/cf/accounts/${ACCOUNT_ID}/hyperdrive/mtls/bind`, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${keyId}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify({ enabled: true, mtls_certificate_id: 'cert-2' }),
+		});
+		expect(res.status).toBe(403);
+	});
+
+	it('deny on hyperdrive.mtls_enabled blocks enabling but not disabling', async () => {
+		const keyId = await createAccountKey({
+			version: POLICY_VERSION,
+			statements: [
+				{ effect: 'allow', actions: ['hyperdrive:bind_mtls'], resources: [`account:${ACCOUNT_ID}`] },
+				{
+					effect: 'deny',
+					actions: ['hyperdrive:bind_mtls'],
+					resources: [`account:${ACCOUNT_ID}`],
+					conditions: [{ field: 'hyperdrive.mtls_enabled', operator: 'eq', value: 'true' }],
+				},
+			],
+		});
+		mockUpstream('POST', `${CF_API}/hyperdrive/mtls/bind`);
+
+		const enable = await SELF.fetch(`http://localhost/cf/accounts/${ACCOUNT_ID}/hyperdrive/mtls/bind`, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${keyId}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify({ enabled: true, mtls_certificate_id: 'cert-1' }),
+		});
+		expect(enable.status).toBe(403);
+
+		const disable = await SELF.fetch(`http://localhost/cf/accounts/${ACCOUNT_ID}/hyperdrive/mtls/bind`, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${keyId}`, 'Content-Type': 'application/json' },
+			body: JSON.stringify({ enabled: false, mtls_certificate_id: 'cert-1' }),
+		});
+		expect(disable.status).toBe(200);
+	});
+
+	it('400 on an invalid JSON bind body', async () => {
+		const keyId = await createAccountKey(wildcardPolicy('hyperdrive'));
+
+		const res = await SELF.fetch(`http://localhost/cf/accounts/${ACCOUNT_ID}/hyperdrive/mtls/bind`, {
+			method: 'POST',
+			headers: { Authorization: `Bearer ${keyId}`, 'Content-Type': 'application/json' },
+			body: '{not json',
+		});
+		expect(res.status).toBe(400);
+	});
+
 	it('403 when config-scoped policy does not match', async () => {
 		const keyId = await createAccountKey(scopedPolicy('hyperdrive', 'hyperdrive.config_id', 'other-id'));
 

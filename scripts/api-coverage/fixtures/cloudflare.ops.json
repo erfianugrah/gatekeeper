@@ -475,6 +475,12 @@
 	},
 	{
 		"method": "POST",
+		"path": "/accounts/{account_id}/hyperdrive/mtls/bind",
+		"summary": "Bind mTLS Certificate",
+		"covered": true
+	},
+	{
+		"method": "POST",
 		"path": "/accounts/{account_id}/queues",
 		"summary": "Create Queue",
 		"covered": true

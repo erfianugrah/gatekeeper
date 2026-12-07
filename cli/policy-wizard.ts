@@ -144,6 +144,7 @@ const CF_ACTION_GROUPS: ActionGroup[] = [
 			{ value: 'hyperdrive:get', label: 'Get', description: 'Get config details' },
 			{ value: 'hyperdrive:delete', label: 'Delete', description: 'Delete config' },
 			{ value: 'hyperdrive:restart', label: 'Restart', description: 'Restart config' },
+			{ value: 'hyperdrive:bind_mtls', label: 'Bind mTLS cert', description: 'Enable or disable an mTLS certificate' },
 		],
 	},
 ];

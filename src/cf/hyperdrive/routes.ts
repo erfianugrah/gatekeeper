@@ -6,9 +6,9 @@
  */
 
 import { Hono } from 'hono';
-import { jsonServiceRoute } from '../service-handler';
+import { handleCfServiceRequest, jsonServiceRoute } from '../service-handler';
 import { cfJsonError } from '../proxy-helpers';
-import { hyperdriveAccountContext, hyperdriveConfigContext } from './operations';
+import { hyperdriveAccountContext, hyperdriveBindMtlsContext, hyperdriveConfigContext } from './operations';
 import type { CfProxyEnv } from '../router';
 
 const SVC = 'hyperdrive';
@@ -129,6 +129,38 @@ hyperdriveRoutes.post('/configs/:hyperdriveId/restart', async (c) => {
 		);
 	} catch (e: any) {
 		console.error(JSON.stringify({ route: 'hyperdrive.restart', error: e.message, ts: new Date().toISOString() }));
+		return cfJsonError(500, 'Internal server error');
+	}
+});
+
+// ─── mTLS certificate bind ──────────────────────────────────────────────────
+
+hyperdriveRoutes.post('/mtls/bind', async (c) => {
+	const accountId: string = c.get('accountId');
+	const rf: Record<string, string> = c.get('requestFields');
+	try {
+		const bodyText = await c.req.text();
+		let body: Record<string, unknown>;
+		try {
+			body = JSON.parse(bodyText);
+		} catch {
+			return cfJsonError(400, 'Invalid JSON body');
+		}
+		if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+			return cfJsonError(400, 'Body must be a JSON object');
+		}
+		return handleCfServiceRequest(
+			c,
+			SVC,
+			'hyperdrive:bind_mtls',
+			[hyperdriveBindMtlsContext(accountId, body, rf)],
+			`/accounts/${accountId}/hyperdrive/mtls/bind`,
+			'POST',
+			bodyText,
+			'application/json',
+		);
+	} catch (e: any) {
+		console.error(JSON.stringify({ route: 'hyperdrive.bind_mtls', error: e.message, ts: new Date().toISOString() }));
 		return cfJsonError(500, 'Internal server error');
 	}
 });

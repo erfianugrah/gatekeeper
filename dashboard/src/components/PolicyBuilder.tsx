@@ -362,6 +362,7 @@ const ACTION_GROUPS: readonly ActionGroup[] = [
 			{ value: 'hyperdrive:edit', label: 'Edit', description: 'Edit config' },
 			{ value: 'hyperdrive:delete', label: 'Delete', description: 'Delete config' },
 			{ value: 'hyperdrive:restart', label: 'Restart', description: 'Restart config' },
+			{ value: 'hyperdrive:bind_mtls', label: 'Bind mTLS cert', description: 'Enable or disable an mTLS certificate' },
 		],
 	},
 	{
